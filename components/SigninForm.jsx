@@ -1,12 +1,10 @@
 import { signIn } from "next-auth/react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 
 const SigninForm = ({ page }) => {
   const [isLoading, setIsLoading] = useState(false);
   const [url, setUrl] = useState("");
-  const router = useRouter();
 
   useEffect(() => {
     const updateUrl = () => {
@@ -65,10 +63,10 @@ const SigninForm = ({ page }) => {
         {url.includes(
           `callbackUrl=%2FcheckRedirect&error=CredentialsSignin`
         ) && (
-          <div className="w-full text-white text-center text-md my-5">
-            Wrong Credentials, check your email and password and try again.
-          </div>
-        )}
+            <div className="w-full text-white text-center text-md my-5">
+              Wrong Credentials, check your email and password and try again.
+            </div>
+          )}
         <button
           type="submit"
           className="w-full py-2 mt-4 bg-black text-white font-semibold border-white border-2 hover:bg-gray-800 hover:border-gray-100"
