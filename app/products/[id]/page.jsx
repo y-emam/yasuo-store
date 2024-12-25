@@ -2,6 +2,7 @@
 "use client";
 
 import LoadingSpinner from "@/components/LoadingSpinner";
+import getProducts from "@/services/getProducts";
 import { useSession } from "next-auth/react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -15,33 +16,17 @@ const Product = ({ params }) => {
   const { data: session } = useSession();
   const router = useRouter();
 
-  useEffect(() => {
-    const updateProduct = () => {
-      try {
-        fetch(`/api/products/${params.id}`, {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        })
-          .then((res) => {
-            if (!res.ok) {
-              throw new Error("Failed to fetch product");
-            }
-            return res.json();
-          })
-          .then((res) => {
-            setProduct(res.data);
-            setTotalPrice(res.data.price);
+  useEffect(async () => {
+    const products = await getProducts();
 
-            setLoading(false);
-          })
-          .catch((err) => console.log(err));
-      } catch (err) {
-        console.log(err);
-      }
-    };
-    updateProduct();
+    if (products) {
+      setProduct(res.data);
+      setTotalPrice(res.data.price);
+
+      setLoading(false);
+    } else {
+      setLoading(false);
+    }
   }, []);
 
   return (
@@ -100,17 +85,16 @@ const Product = ({ params }) => {
               className="w-full bg-white text-black p-2 mt-8 font-bold"
               onClick={() => {
                 if (session) {
-                  router.push(
-                    `/payment?productId=${
-                      product._id
-                    }&quantity=${quantity}&amount=${product.price * quantity}`
-                  );
+                  // router.push(
+                  //   `/payment?productId=${product._id
+                  //   }&quantity=${quantity}&amount=${product.price * quantity}`
+                  // );
                 } else {
                   router.push("/signin");
                 }
               }}
             >
-              Buy
+              Add to Cart
             </button>
           </div>
         </div>

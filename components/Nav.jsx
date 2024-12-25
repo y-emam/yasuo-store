@@ -10,16 +10,16 @@ const Nav = () => {
   const { data: session } = useSession();
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
+  const [cartItems, setCartItems] = useState(4);
 
   const switchOpen = () => {
     setIsOpen((value) => !value);
-
   };
-  
+
   return (
     <nav className="navbar relative flex items-center justify-between p-4 bg-black text-white">
       <Link href="/">
-        <Logo size={"text-5xl"}/>
+        <Logo size={"text-5xl"} />
       </Link>
       <div className="block lg:hidden z-20">
         <button onClick={switchOpen} className="text-white focus:outline-none">
@@ -49,9 +49,8 @@ const Nav = () => {
         </button>
       </div>
       <ul
-        className={`fixed z-10 top-0 left-0 w-full h-full bg-black text-white flex flex-col items-center justify-center transition-transform transform lg:static lg:flex lg:flex-row lg:items-center lg:justify-around lg:w-full lg:max-w-lg ${
-          isOpen ? "translate-x-0" : "-translate-x-full"
-        } lg:translate-x-0`}
+        className={`fixed z-10 top-0 left-0 w-full h-full bg-black text-white flex flex-col items-center justify-center transition-transform transform lg:static lg:flex lg:flex-row lg:items-center lg:justify-around lg:w-full lg:max-w-lg ${isOpen ? "translate-x-0" : "-translate-x-full"
+          } lg:translate-x-0`}
       >
         <li className="my-2 lg:my-0">
           <Link href="/" onClick={switchOpen}>
@@ -83,6 +82,15 @@ const Nav = () => {
             >
               Sign In
             </button>
+          )}
+        </li>
+        <li className="relative inline-block cursor-pointer">
+          <i className="fa fa-shopping-bag text-2xl"></i>
+
+          {cartItems > 0 && (
+            <span className="absolute -top-3 -right-3 bg-white text-black text-xs font-bold rounded-full px-2 py-1 transform translate-x-1 translate-y-1">
+              {cartItems}
+            </span>
           )}
         </li>
       </ul>
