@@ -9,7 +9,7 @@ const SigninForm = ({ page }) => {
   useEffect(() => {
     const updateUrl = () => {
       const currentUrl = window.location.href;
-      console.log(currentUrl);
+
       setUrl(currentUrl);
     };
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Footer from "@/components/Footer";
-import Nav from "@/components/Nav";
+import Nav from "@/components/Navbar";
 import SigninForm from "@/components/SigninForm";
 import React from "react";
 

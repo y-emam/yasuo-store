@@ -13,8 +13,6 @@ function Admin() {
     const router = useRouter();
 
     useEffect(() => {
-        console.log(session);
-
         if (!session) {
             router.push('/signin');
             return;

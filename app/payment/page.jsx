@@ -18,8 +18,6 @@ const PaymentPage = ({ searchParams: data }) => {
   const { productId, quantity, amount } = data;
   const { data: session } = useSession();
 
-  console.log(session);
-
   return (
     <main className="max-w-6xl mx-auto p-10 text-white text-center border m-10 rounded-md bg-black">
       <div className="mb-10">
