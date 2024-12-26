@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import React, { useState } from "react";
-import Logo from "@/components/Logo";
+import Logo from "../components/Logo";
 import { signOut, useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 

@@ -1,0 +1,16 @@
+"use client";
+
+import AdminNavbar from "../../components/admin/Navbar";
+import AdminSidebar from "../../components/admin/Sidebar";
+
+export default function Layout({ children }) {
+    return (
+        <div className="w-full text-white flex flex-row">
+            <AdminSidebar />
+            <div className="p-10">
+                <AdminNavbar />
+                <div>{children}</div>
+            </div>
+        </div>
+    )
+}

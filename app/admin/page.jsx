@@ -2,11 +2,10 @@
 
 "use client";
 
+import LoadingSpinner from "@/components/LoadingSpinner";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-
-const { default: LoadingSpinner } = require("@/components/LoadingSpinner");
 
 function Admin() {
     const { data: session } = useSession();
