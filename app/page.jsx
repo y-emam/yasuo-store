@@ -1,4 +1,4 @@
-import Logo from "../components/Logo";
+import Logo from "@/components/Logo";
 import Image from "next/image";
 
 export const metadata = {
@@ -12,7 +12,7 @@ export default function Home() {
       <header className="mb-96 self-center">
         <div className="translate-y-1/2">
           <h1 className="text-center text-5xl font-bold">
-            <Logo size={"text-8xl"}/> Store
+            <Logo size={"text-8xl"} /> Store
           </h1>
           <p className="text-center font-medium mt-2 text-lg">
             Style Delivered to Your Doorstep

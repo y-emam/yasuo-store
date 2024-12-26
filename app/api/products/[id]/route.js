@@ -1,4 +1,4 @@
-import Product from "../../../../model/product";
+import Product from "@/model/product";
 import { connectToDB } from "@/utils/db";
 import { NextResponse } from "next/server";
 import { ObjectId } from "mongodb";

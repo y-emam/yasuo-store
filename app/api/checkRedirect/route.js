@@ -1,5 +1,5 @@
-import User from "../../../model/user";
-import { connectToDB } from "../../../utils/db";
+import User from "@/model/user";
+import { connectToDB } from "@/utils/db";
 import bcrypt from "bcrypt";
 import { NextResponse } from "next/server";
 
