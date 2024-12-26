@@ -1,8 +1,7 @@
 import { Inter } from "next/font/google";
 import "@/styles/globals.css";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
 import SessionWrapper from "@/components/SessionProvider";
+import RenderLayoutComponents from "@/components/RenderLayoutComponents";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -28,9 +27,10 @@ export default function RootLayout({ children }) {
           </div>
 
           <main className="app">
-            <Nav />
+            {/* {isAdmin ? null : <Nav />}
             {children}
-            <Footer />
+            {isAdmin ? null : <Footer />} */}
+            <RenderLayoutComponents>{children}</RenderLayoutComponents>
           </main>
         </body>
       </html>
