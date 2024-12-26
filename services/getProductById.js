@@ -1,6 +1,6 @@
-const getProducts = async () => {
+const getProductById = async (productId) => {
     try {
-        const res = await fetch(`/api/products/${params.id}`, {
+        const res = await fetch(`/api/products/${productId}`, {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",
@@ -12,4 +12,4 @@ const getProducts = async () => {
     }
 };
 
-export default getProducts;
+export default getProductById;

@@ -27,9 +27,6 @@ export default function RootLayout({ children }) {
           </div>
 
           <main className="app">
-            {/* {isAdmin ? null : <Nav />}
-            {children}
-            {isAdmin ? null : <Footer />} */}
             <RenderLayoutComponents>{children}</RenderLayoutComponents>
           </main>
         </body>

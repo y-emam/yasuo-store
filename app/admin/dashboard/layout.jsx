@@ -5,7 +5,7 @@ import AdminSidebar from "../../../components/admin/Sidebar";
 
 export default function Layout({ children }) {
     return (
-        <div className="container text-white">
+        <div className="w-full text-white">
             <AdminNavbar />
             <div className="flex flex-row">
                 <AdminSidebar />

@@ -2,11 +2,11 @@
 "use client";
 
 import LoadingSpinner from "@/components/LoadingSpinner";
-import getProducts from "@/services/getProducts";
 import { useSession } from "next-auth/react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
+import getProductById from "@/services/getProductById";
 
 const Product = ({ params }) => {
   const [product, setProduct] = useState(undefined);
@@ -16,17 +16,24 @@ const Product = ({ params }) => {
   const { data: session } = useSession();
   const router = useRouter();
 
-  useEffect(async () => {
-    const products = await getProducts();
+  useEffect(() => {
+    const updateData = async () => {
+      const res = await getProductById(params.id);
 
-    if (products) {
-      setProduct(res.data);
-      setTotalPrice(res.data.price);
+      if (res) {
+        setProduct(res.data);
+        setTotalPrice(res.data.price);
 
-      setLoading(false);
-    } else {
-      setLoading(false);
-    }
+        console.log(res);
+
+
+        setLoading(false);
+      } else {
+        setLoading(false);
+      }
+    };
+
+    updateData();
   }, []);
 
   return (

@@ -3,6 +3,7 @@
 import LoadingSpinner from "@/components/LoadingSpinner";
 import ProductCard from "@/components/ProductCard";
 import React, { useEffect, useState } from "react";
+import getAllProducts from "@/services/getAllProducts";
 
 const Products = () => {
   const [products, setProducts] = useState([]);
@@ -11,26 +12,13 @@ const Products = () => {
   useEffect(() => {
     const updateProducts = async () => {
       try {
-        fetch("/api/products", {
-          method: "GET",
-          headers: {
-            "Content-Type": "application/json",
-          },
-        })
-          .then((res) => {
-            if (!res.ok) {
-              throw new Error("Failed to fetch products");
-            }
-            return res.json();
-          })
-          .then((res) => {
-            setProducts(res.data);
+        const res = await getAllProducts();
 
-            setLoading(false);
-          })
-          .catch((err) => console.log(err));
-      } catch (err) {
-        console.log(err);
+        setProducts(res.data);
+
+        setLoading(false);
+      } catch (error) {
+        console.log("Failed to fetch products");
       }
     };
 
@@ -44,7 +32,7 @@ const Products = () => {
       {loading ? (
         <LoadingSpinner />
       ) : (
-        <ul className="w-full text-white mt-10 p-0 gap-5 grid lg:grid-cols-4 sm:grid-cols-2 justify-items-center">
+        <ul className="w-full text-white mt-10 p-0 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 justify-items-center">
           {products.map((product) => (
             <ProductCard key={product._id} product={product} />
           ))}

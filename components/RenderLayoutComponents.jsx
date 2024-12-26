@@ -1,6 +1,6 @@
 "use client";
 import { usePathname } from "next/navigation";
-import Nav from "./Navbar";
+import Nav from "./Nav";
 import Footer from "./Footer";
 
 function RenderLayoutComponents({ children }) {
