@@ -1,0 +1,113 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Users {
+  id        String     @id @default(uuid())
+  email     String     @unique
+  name      String?
+  address   String?
+  phone     String?
+  orders    Orders[]
+  Payments  Payments[]
+  Cart      Cart[]
+  Reviews   Reviews[]
+  wishLists wishList[]
+  createdAt DateTime   @default(now())
+}
+
+model Products {
+  id          String      @id @default(uuid())
+  name        String
+  price       Decimal     @db.Decimal(10, 2)
+  description String?
+  createdAt   DateTime    @default(now())
+  Inventory   Inventory[]
+}
+
+model Inventory {
+  id        String   @id @default(uuid())
+  productId String
+  quantity  Int
+  colorName String
+  colorHexa String
+  size      String
+  Products  Products @relation(fields: [productId], references: [id])
+  createdAt DateTime @default(now())
+}
+
+model Orders {
+  id         String   @id @default(uuid())
+  userId     String
+  paymentId  String
+  totalPrice Decimal  @db.Decimal(10, 2)
+  User       Users    @relation(fields: [userId], references: [id])
+  createdAt  DateTime @default(now())
+}
+
+model OrderItems {
+  id        String   @id @default(uuid())
+  orderId   Int
+  productId Int
+  quantity  Int
+  price     Decimal
+  createdAt DateTime @default(now())
+}
+
+model Payments {
+  id            String   @id @default(uuid())
+  orderId       Int
+  userId        Int
+  amount        Decimal
+  status        String
+  paymentGatway String
+  transactionId String
+  User          Users    @relation(fields: [userId], references: [id])
+  createdAt     DateTime @default(now())
+}
+
+model Cart {
+  id          String   @id @default(uuid())
+  inventoryId String
+  userId      String
+  User        Users    @relation(fields: [userId], references: [id])
+  createdAt   DateTime @default(now())
+}
+
+model Reviews {
+  id        String   @id @default(uuid())
+  productId Int
+  userId    Int
+  User      Users    @relation(fields: [userId], references: [id])
+  rating    Int
+  comment   String
+  createdAt DateTime @default(now())
+}
+
+// something like but 2 get 1 free
+model Discounts {
+  id        String   @id @default(uuid())
+  productID String
+  title     String
+  discount  Float
+  createdAt DateTime @default(now())
+}
+
+model wishList {
+  id          String   @id @default(uuid())
+  inventoryId String
+  userId      String
+  User        Users    @relation(fields: [userId], references: [id])
+  createdAt   DateTime @default(now())
+}
