@@ -19,23 +19,23 @@ function AdminSidebar() {
                     </Link>
                 </li>
                 <li className="my-4 cursor-pointer">
-                    <Link href="/admin/payments">
-                        Payments
-                    </Link>
-                </li>
-                <li className="my-4 cursor-pointer">
                     <Link href="/admin/products">
                         Products
                     </Link>
                 </li>
                 <li className="my-4 cursor-pointer">
-                    <Link href="/admin/inventory">
-                        Inventory
+                    <Link href="/admin/payments">
+                        Payments
                     </Link>
                 </li>
                 <li className="my-4 cursor-pointer">
                     <Link href="/admin/customers">
                         Customers
+                    </Link>
+                </li>
+                <li className="my-4 cursor-pointer">
+                    <Link href="/admin/analytics">
+                        Analytics
                     </Link>
                 </li>
                 <li className="my-4 cursor-pointer">

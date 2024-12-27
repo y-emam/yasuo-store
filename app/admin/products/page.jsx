@@ -1,5 +1,123 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import axios from "axios";
+import Image from "next/image";
+import getAllProducts from "@/services/getAllProducts";
+
 function Products() {
-    return (<div>Products</div>);
+    const [products, setProducts] = useState([]);
+    const [showModal, setShowModal] = useState(false);
+    const [productToDelete, setProductToDelete] = useState(null);
+
+    useEffect(() => {
+        const updateProducts = async () => {
+            try {
+                const res = await getAllProducts();
+
+                setProducts(res.data);
+
+                setLoading(false);
+            } catch (error) {
+                console.log("Failed to fetch products");
+            }
+        };
+
+        updateProducts();
+    }, []);
+
+    const handleDelete = (productId) => {
+        setProductToDelete(productId);
+        setShowModal(true);
+    };
+
+    const confirmDelete = () => {
+        axios
+            .delete(`/api/products/${productToDelete}`)
+            .then(() => {
+                setProducts(
+                    products.filter((product) => product._id !== productToDelete)
+                );
+                setShowModal(false);
+            })
+            .catch((error) => console.error("Error deleting product", error));
+    };
+    return (
+        <div className="container mx-auto text-white">
+            <h1 className="text-2xl font-bold mb-4">Product Management</h1>
+            <div className="overflow-x-auto">
+                <table className="min-w-full table-auto">
+                    <thead>
+                        <tr className="text-left">
+                            <th className="px-4 py-2">Product Image</th>
+                            <th className="px-4 py-2">Name</th>
+                            <th className="px-4 py-2">Price</th>
+                            <th className="px-4 py-2">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {products.map((product) => (
+                            <tr key={product._id}>
+                                <td className="px-4 py-2">
+                                    <Image
+                                        src={`/assets/products/${product.image}`}
+                                        alt={product.image.split(".")[0]}
+                                        width={48}
+                                        height={48}
+                                        className="w-12 h-12"
+                                    />
+                                </td>
+                                <td className="px-4 py-2">{product.name}</td>
+                                <td className="px-4 py-2">${product.price}</td>
+                                <td className="px-4 py-2 flex gap-2">
+                                    <Link
+                                        href={`/admin/products/edit/${product._id}`}
+                                        className="bg-gray-800 text-white w-10 h-10 flex items-center justify-center rounded hover:bg-blue-600"
+                                        title="Edit"
+                                    >
+                                        <i className="fas fa-pencil"></i>
+                                    </Link>
+                                    <button
+                                        onClick={() => handleDelete(product._id)}
+                                        className="bg-gray-800 text-white w-10 h-10 flex items-center justify-center rounded hover:bg-red-600"
+                                        title="Delete"
+                                    >
+                                        <i className="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+
+            {/* Delete Confirmation Modal */}
+            {showModal && (
+                <div className="fixed inset-0 flex items-center justify-center bg-gray-900 bg-opacity-50 z-50">
+                    <div className="bg-gray-900 p-6 rounded shadow-lg">
+                        <h3 className="text-lg font-semibold">
+                            Are you sure you want to delete this product?
+                        </h3>
+                        <div className="mt-4">
+                            <button
+                                onClick={() => setShowModal(false)}
+                                className="mr-2 bg-gray-500 text-white px-4 py-2 rounded"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                onClick={confirmDelete}
+                                className="bg-red-500 text-white px-4 py-2 rounded"
+                            >
+                                Confirm
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
+        </div>
+    );
 }
 
 export default Products;
