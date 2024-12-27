@@ -7,9 +7,9 @@ function AdminNavbar() {
 
     return (<div className="fixed bg-gray-800 text-white p-4 flex justify-between items-center" style={{ width: "calc(100% - 15rem)" }}>
         <div className="flex flex-col items-start space-x-4 text-3xl animate__animated animate__fadeIn animate__delay-0.5s">
-            Welcome Yasser 👋
+            Welcome Yasser
             <p className="text-sm mt-3 animate__animated animate__fadeIn animate__delay-1s">
-                Let’s make your experience even better today! ✨
+                Let’s make your experience even better today!
             </p>
         </div>
 
