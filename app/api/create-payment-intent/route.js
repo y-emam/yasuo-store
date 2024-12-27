@@ -8,6 +8,8 @@ const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
 
 export async function POST(req) {
   try {
+    //TODO: change this to postgresql
+
     let { amount, productId, quantity, userEmail } = await req.json();
 
     await connectToDB();

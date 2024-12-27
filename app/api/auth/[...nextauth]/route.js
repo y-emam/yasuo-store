@@ -29,7 +29,7 @@ const handler = NextAuth({
         try {
           let { email, password } = credentials;
           email = email.toLowerCase();
-
+          //TODO: change this to postgresql
           await connectToDB();
 
           const user = await User.findOne({ email });
@@ -76,6 +76,7 @@ const handler = NextAuth({
     },
     async signIn({ user, account, profile, email, credentials }) {
       try {
+        //TODO: change this to postgresql
         if (user) {
           if (user.type === "admin" || account.provider !== "credentials")
             return true;

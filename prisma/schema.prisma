@@ -41,6 +41,7 @@ model products {
   name        String
   price       Decimal     @db.Decimal(10, 2)
   description String?
+  cover_image String
   Reviews     reviews[]
   Inventory   inventory[]
   Discounts   discounts[]
@@ -51,16 +52,24 @@ model products {
 model inventory {
   id        String     @id @default(uuid())
   productId String
-  quantity  Int
-  colorName String
-  colorHexa String
   size      String?
+  quantity  Int
   Products  products   @relation(fields: [productId], references: [id])
   orders    orders[]   @relation("order_items")
   Cart      cart[]
   wishList  wishList[]
+  images    images[]
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt
+}
+
+model images {
+  id           String    @id @default(uuid())
+  inventory_id String
+  image_url    String
+  inventory    inventory @relation(fields: [inventory_id], references: [id])
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
 }
 
 model orders {
@@ -129,6 +138,13 @@ model wishList {
   Inventory   inventory @relation(fields: [inventoryId], references: [id])
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
+}
+
+model mailingList {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 enum OrderStatus {

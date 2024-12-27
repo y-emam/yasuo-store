@@ -43,9 +43,9 @@ const Footer = () => {
               <a href="#" className="text-gray-400 hover:text-gray-300">
                 <i className="fab fa-instagram"></i>
               </a>
-              <a href="#" className="text-gray-400 hover:text-gray-300">
+              {/* <a href="#" className="text-gray-400 hover:text-gray-300">
                 <i className="fab fa-linkedin-in"></i>
-              </a>
+              </a> */}
             </div>
           </div>
 

@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 
 export async function GET() {
   try {
+    //TODO: change this to postgresql
     await connectToDB();
 
     const products = await Product.find();

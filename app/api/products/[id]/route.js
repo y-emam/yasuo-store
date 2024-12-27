@@ -5,6 +5,7 @@ import { ObjectId } from "mongodb";
 
 export async function GET(req, res) {
   try {
+    //TODO: change this to postgresql
     await connectToDB();
 
     const id = res.params.id;
