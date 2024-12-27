@@ -9,7 +9,7 @@ export default function Layout({ children }) {
             <AdminSidebar />
             <div className="w-full ml-60">
                 <AdminNavbar />
-                <div className="p-10">{children}</div>
+                <div className="p-10 mt-24">{children}</div>
             </div>
         </div>
     )

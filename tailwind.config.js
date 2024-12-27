@@ -14,6 +14,9 @@ module.exports = {
       colors: {
         "primary-orange": "#FF5722",
       },
+      animation: {
+        spin: 'spin 3s linear infinite',
+      },
     },
   },
   plugins: [],
