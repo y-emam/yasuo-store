@@ -22,7 +22,7 @@ model users {
   updatedAt DateTime @updatedAt
 }
 
-model Customers {
+model customers {
   id        String     @id @default(uuid())
   email     String     @unique
   name      String?
@@ -30,93 +30,93 @@ model Customers {
   phone     String?
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt
-  reviews   Reviews[]
-  Orders    Orders[]
-  Cart      Cart[]
+  reviews   reviews[]
+  Orders    orders[]
+  Cart      cart[]
   wishList  wishList[]
 }
 
-model Products {
+model products {
   id          String      @id @default(uuid())
   name        String
   price       Decimal     @db.Decimal(10, 2)
   description String?
-  Reviews     Reviews[]
-  Inventory   Inventory[]
-  Discounts   Discounts[]
+  Reviews     reviews[]
+  Inventory   inventory[]
+  Discounts   discounts[]
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
 }
 
-model Inventory {
+model inventory {
   id        String     @id @default(uuid())
   productId String
   quantity  Int
   colorName String
   colorHexa String
   size      String?
-  Products  Products   @relation(fields: [productId], references: [id])
-  orders    Orders[]   @relation("OrderItems")
-  Cart      Cart[]
+  Products  products   @relation(fields: [productId], references: [id])
+  orders    orders[]   @relation("order_items")
+  Cart      cart[]
   wishList  wishList[]
   createdAt DateTime   @default(now())
   updatedAt DateTime   @updatedAt
 }
 
-model Orders {
+model orders {
   id         String      @id @default(uuid())
   customerId String
   orderDate  DateTime    @default(now())
   paymentId  String
   totalPrice Decimal     @db.Decimal(10, 2)
   status     OrderStatus @default(PREPARING)
-  customer   Customers   @relation(fields: [customerId], references: [id])
-  inventory  Inventory[] @relation("OrderItems")
-  Payments   Payments[]
+  customer   customers   @relation(fields: [customerId], references: [id])
+  inventory  inventory[] @relation("order_items")
+  Payments   payments[]
   createdAt  DateTime    @default(now())
   updatedAt  DateTime    @updatedAt
 }
 
-model Payments {
+model payments {
   id            String   @id @default(uuid())
   orderId       String
   amount        Decimal
   paymentGatway String
   transactionId String
-  order         Orders   @relation(fields: [orderId], references: [id])
+  order         orders   @relation(fields: [orderId], references: [id])
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 }
 
-model Cart {
+model cart {
   id          String    @id @default(uuid())
   inventoryId String
   customerId  String
-  customer    Customers @relation(fields: [customerId], references: [id])
-  inventory   Inventory @relation(fields: [inventoryId], references: [id])
+  customer    customers @relation(fields: [customerId], references: [id])
+  inventory   inventory @relation(fields: [inventoryId], references: [id])
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 }
 
-model Reviews {
+model reviews {
   id         String    @id @default(uuid())
   productId  String
   customerId String
   rating     Int
   comment    String?
-  customer   Customers @relation(fields: [customerId], references: [id])
-  product    Products  @relation(fields: [productId], references: [id])
+  customer   customers @relation(fields: [customerId], references: [id])
+  product    products  @relation(fields: [productId], references: [id])
   createdAt  DateTime  @default(now())
   updatedAt  DateTime  @updatedAt
 }
 
 // something like 15% off at a certain product
-model Discounts {
+model discounts {
   id        String   @id @default(uuid())
   productId String
   title     String?
   discount  Float
-  product   Products @relation(fields: [productId], references: [id])
+  product   products @relation(fields: [productId], references: [id])
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
@@ -125,8 +125,8 @@ model wishList {
   id          String    @id @default(uuid())
   inventoryId String
   customerId  String
-  Customer    Customers @relation(fields: [customerId], references: [id])
-  Inventory   Inventory @relation(fields: [inventoryId], references: [id])
+  Customer    customers @relation(fields: [customerId], references: [id])
+  Inventory   inventory @relation(fields: [inventoryId], references: [id])
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 }
