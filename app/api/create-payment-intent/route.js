@@ -1,6 +1,6 @@
 import Product from "@/model/product";
 import User from "@/model/user";
-import { connectToDB } from "@/utils/mongo/db";
+import { connectToDB } from "@/utils/db";
 import { NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
 import convertToSubCurrency from "@/lib/convertToSubCurrency";
