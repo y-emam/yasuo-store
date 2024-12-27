@@ -7,14 +7,17 @@ import getAllProducts from "@/services/getAllProducts";
 
 function Products() {
     const [products, setProducts] = useState([]);
+    const [allProducts, setAllProducts] = useState([]);
     const [showModal, setShowModal] = useState(false);
     const [productToDelete, setProductToDelete] = useState(null);
+    const [searchQuery, setSearchQuery] = useState('');
 
     useEffect(() => {
         const updateProducts = async () => {
             try {
                 const res = await getAllProducts();
 
+                setAllProducts(res.data);
                 setProducts(res.data);
 
                 setLoading(false);
@@ -25,6 +28,21 @@ function Products() {
 
         updateProducts();
     }, []);
+
+    const handleSearchChange = (e) => {
+        const searchQuery = e.target.value;
+
+        if (e.target.value === "")
+            setProducts(allProducts);
+        else {
+            setProducts(allProducts.filter((product) =>
+                product.name.toLowerCase().includes(searchQuery.toLowerCase())
+            ));
+        }
+
+        setSearchQuery(searchQuery);
+    };
+
 
     const handleDelete = (productId) => {
         setProductToDelete(productId);
@@ -38,7 +56,18 @@ function Products() {
     return (
         <div className="container mx-auto text-white">
             <h1 className="text-2xl font-bold mb-4">Product Management</h1>
-            <div>Search</div>
+
+            {/* Search */}
+            <div className="mb-4">
+                <input
+                    type="text"
+                    placeholder="Search by product name"
+                    className="p-2 rounded bg-gray-800 text-white w-full max-w-md"
+                    value={searchQuery}
+                    onChange={handleSearchChange}
+                />
+            </div>
+
             <div className="overflow-x-auto">
                 <table className="min-w-full table-auto">
                     <thead>
