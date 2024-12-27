@@ -2,7 +2,7 @@ import Link from "next/link";
 import Logo from "../Logo";
 
 function AdminSidebar() {
-    return (<div className="bg-gray-900 w-1/5 h-screen shadow-lg shadow-gray-500">
+    return (<div className="bg-gray-900 w-60 h-screen shadow-lg shadow-gray-500 fixed">
         <div className="flex items-center justify-center h-16">
             <Logo size={"text-5xl"} />
         </div>

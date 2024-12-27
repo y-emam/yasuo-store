@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import axios from "axios";
 import Image from "next/image";
 import getAllProducts from "@/services/getAllProducts";
 
@@ -33,15 +32,16 @@ function Products() {
     };
 
     const confirmDelete = () => {
-        axios
-            .delete(`/api/products/${productToDelete}`)
-            .then(() => {
-                setProducts(
-                    products.filter((product) => product._id !== productToDelete)
-                );
-                setShowModal(false);
-            })
-            .catch((error) => console.error("Error deleting product", error));
+        // axios
+        //     .delete(`/api/products/${productToDelete}`)
+        //     .then(() => {
+        //         setProducts(
+        //             products.filter((product) => product._id !== productToDelete)
+        //         );
+        //         setShowModal(false);
+        //     })
+        //     .catch((error) => console.error("Error deleting product", error));
+        setProducts(products.filter((product) => product._id !== productToDelete));
     };
     return (
         <div className="container mx-auto text-white">
@@ -63,14 +63,14 @@ function Products() {
                                     <Image
                                         src={`/assets/products/${product.image}`}
                                         alt={product.image.split(".")[0]}
-                                        width={48}
-                                        height={48}
-                                        className="w-12 h-12"
+                                        width={100}
+                                        height={100}
+                                        className="w-24 h-32"
                                     />
                                 </td>
                                 <td className="px-4 py-2">{product.name}</td>
                                 <td className="px-4 py-2">${product.price}</td>
-                                <td className="px-4 py-2 flex gap-2">
+                                <td className="px-4 py-2 flex gap-2 items-center h-36">
                                     <Link
                                         href={`/admin/products/edit/${product._id}`}
                                         className="bg-gray-800 text-white w-10 h-10 flex items-center justify-center rounded hover:bg-blue-600"
