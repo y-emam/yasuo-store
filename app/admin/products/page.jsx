@@ -69,19 +69,19 @@ function Products() {
             </div>
 
             <div className="overflow-x-auto">
-                <table className="min-w-full table-auto">
+                <table className="min-w-full table-auto border-separate border-spacing-0">
                     <thead>
                         <tr className="text-left">
-                            <th className="px-4 py-2">Product Image</th>
-                            <th className="px-4 py-2">Name</th>
-                            <th className="px-4 py-2">Price</th>
-                            <th className="px-4 py-2">Actions</th>
+                            <th className="px-4 py-2 border-b border-gray-600">Product Image</th>
+                            <th className="px-4 py-2 border-b border-gray-600">Name</th>
+                            <th className="px-4 py-2 border-b border-gray-600">Price</th>
+                            <th className="px-4 py-2 border-b border-gray-600">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
                         {products.map((product) => (
                             <tr key={product._id}>
-                                <td className="px-4 py-2">
+                                <td className="px-4 py-2 border-b border-gray-600">
                                     <Image
                                         src={`/assets/products/${product.image}`}
                                         alt={product.image.split(".")[0]}
@@ -90,9 +90,9 @@ function Products() {
                                         className="w-24 h-32"
                                     />
                                 </td>
-                                <td className="px-4 py-2">{product.name}</td>
-                                <td className="px-4 py-2">${product.price}</td>
-                                <td className="px-4 py-2 flex gap-2 items-center h-36">
+                                <td className="px-4 py-2 border-b border-gray-600">{product.name}</td>
+                                <td className="px-4 py-2 border-b border-gray-600">${product.price}</td>
+                                <td className="px-4 py-2 border-b border-gray-600 flex gap-2 items-center h-36">
                                     <Link
                                         href={`/admin/products/inventory/${product._id}`}
                                         className="bg-gray-800 text-white w-10 h-10 flex items-center justify-center rounded hover:bg-blue-600"
