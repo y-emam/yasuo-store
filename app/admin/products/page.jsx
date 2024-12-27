@@ -32,20 +32,13 @@ function Products() {
     };
 
     const confirmDelete = () => {
-        // axios
-        //     .delete(`/api/products/${productToDelete}`)
-        //     .then(() => {
-        //         setProducts(
-        //             products.filter((product) => product._id !== productToDelete)
-        //         );
-        //         setShowModal(false);
-        //     })
-        //     .catch((error) => console.error("Error deleting product", error));
         setProducts(products.filter((product) => product._id !== productToDelete));
+        setShowModal(false);
     };
     return (
         <div className="container mx-auto text-white">
             <h1 className="text-2xl font-bold mb-4">Product Management</h1>
+            <div>Search</div>
             <div className="overflow-x-auto">
                 <table className="min-w-full table-auto">
                     <thead>
@@ -72,7 +65,7 @@ function Products() {
                                 <td className="px-4 py-2">${product.price}</td>
                                 <td className="px-4 py-2 flex gap-2 items-center h-36">
                                     <Link
-                                        href={`/admin/products/edit/${product._id}`}
+                                        href={`/admin/products/inventory/${product._id}`}
                                         className="bg-gray-800 text-white w-10 h-10 flex items-center justify-center rounded hover:bg-blue-600"
                                         title="Edit"
                                     >
