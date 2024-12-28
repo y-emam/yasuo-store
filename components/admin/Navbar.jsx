@@ -7,7 +7,7 @@ function AdminNavbar() {
 
     const toggleDropdown = () => setDropdownOpen(!dropdownOpen);
 
-    return (<div className="fixed bg-gray-800 text-white p-4 flex justify-between items-center" style={{ width: "calc(100% - 15rem)" }}>
+    return (<div className="fixed bg-gray-800 z-10 text-white p-4 flex justify-between items-center" style={{ width: "calc(100% - 15rem)" }}>
         <div className="flex flex-col items-start space-x-4 text-3xl animate__animated animate__fadeIn animate__delay-0.5s">
             Welcome Yasser
             <p className="text-sm mt-3 animate__animated animate__fadeIn animate__delay-1s">

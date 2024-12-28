@@ -57,15 +57,21 @@ function Products() {
         <div className="container mx-auto text-white">
             <h1 className="text-2xl font-bold mb-4">Product Management</h1>
 
-            {/* Search */}
-            <div className="mb-4">
-                <input
-                    type="text"
-                    placeholder="Search by product name"
-                    className="p-2 rounded bg-gray-800 text-white w-full max-w-md"
-                    value={searchQuery}
-                    onChange={handleSearchChange}
-                />
+            <div className="flex justify-between items-center mb-4">
+                <div className="mb-4">
+                    <input
+                        type="text"
+                        placeholder="Search by product name"
+                        className="p-2 rounded bg-gray-800 text-white w-full max-w-md"
+                        value={searchQuery}
+                        onChange={handleSearchChange}
+                    />
+                </div>
+                <Link href="/admin/products/add">
+                    <button className="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-700">
+                        Add New Product
+                    </button>
+                </Link>
             </div>
 
             <div className="overflow-x-auto">
@@ -94,7 +100,7 @@ function Products() {
                                 <td className="px-4 py-2 border-b border-gray-600">${product.price}</td>
                                 <td className="px-4 py-2 border-b border-gray-600 flex gap-2 items-center h-36">
                                     <Link
-                                        href={`/admin/products/inventory/${product._id}`}
+                                        href={`/admin/products/edit/${product._id}`}
                                         className="bg-gray-800 text-white w-10 h-10 flex items-center justify-center rounded hover:bg-blue-600"
                                         title="Edit"
                                     >

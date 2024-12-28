@@ -1,0 +1,121 @@
+/* General Editor Styling */
+.ql-container {
+  background-color: #1e1e2e; /* Dark background */
+  color: #ffffff; /* Text color */
+  border: 1px solid #444; /* Border color */
+}
+
+.ql-editor {
+  min-height: 200px; /* Set a minimum height */
+  padding: 15px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #ffffff; /* Text color */
+}
+
+.ql-editor a {
+  color: #4e94f0; /* Links color */
+  text-decoration: underline;
+}
+
+.ql-editor a:hover {
+  color: #6aafff; /* Link hover color */
+}
+
+/* Scrollbar for the editor */
+.ql-editor::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ql-editor::-webkit-scrollbar-thumb {
+  background-color: #444;
+  border-radius: 4px;
+}
+
+.ql-editor::-webkit-scrollbar-thumb:hover {
+  background-color: #555;
+}
+
+.ql-editor::-webkit-scrollbar-track {
+  background: #1e1e2e;
+}
+
+/* Toolbar Styling */
+.ql-toolbar {
+  background-color: #2b2b3b; /* Toolbar background */
+  border: 1px solid #444; /* Toolbar border */
+}
+
+/* Toolbar buttons */
+.ql-toolbar button {
+  color: #ffffff; /* Button icon color */
+  border: none; /* Remove button border */
+  background: none; /* Transparent background */
+}
+
+/* Toolbar button hover effect */
+.ql-toolbar button:hover {
+  background-color: #3e3e4e; /* Slightly lighter background on hover */
+  color: #ffffff; /* Ensure icon remains visible */
+}
+
+/* Active toolbar button (e.g., bold or italic selected) */
+.ql-toolbar .ql-active {
+  background-color: #444444; /* Highlight active button */
+  color: #ffffff; /* Ensure active icon is visible */
+}
+
+/* Dropdown menus in the toolbar */
+.ql-snow .ql-picker {
+  color: #ffffff; /* Text color for dropdowns */
+}
+
+.ql-snow .ql-picker-label {
+  background-color: #2b2b3b; /* Dropdown label background */
+  color: #ffffff; /* Dropdown label text color */
+}
+
+/* Dropdown hover and selected options */
+.ql-snow .ql-picker-options .ql-selected,
+.ql-snow .ql-picker-options:hover {
+  background-color: #444444; /* Highlight option on hover */
+  color: #ffffff;
+}
+
+/* Dropdown options styling */
+.ql-snow .ql-picker-options {
+  background-color: #2b2b3b; /* Background for dropdown options */
+  border: 1px solid #444; /* Border for dropdown */
+}
+
+/* Tooltip Styling */
+.ql-tooltip {
+  background-color: #2b2b3b; /* Tooltip background */
+  color: #ffffff; /* Tooltip text color */
+  border: 1px solid #444; /* Tooltip border */
+}
+
+.ql-tooltip a {
+  color: #4e94f0;
+}
+
+.ql-tooltip a:hover {
+  color: #6aafff;
+}
+
+/* Code Block */
+.ql-snow .ql-editor pre {
+  background-color: #282a36; /* Background for code block */
+  color: #f8f8f2; /* Code text color */
+  padding: 10px;
+  border-radius: 5px;
+  overflow-x: auto;
+}
+
+/* Blockquotes */
+.ql-snow .ql-editor blockquote {
+  border-left: 4px solid #555;
+  color: #bbbbbb;
+  padding-left: 10px;
+  margin-left: 0;
+}
