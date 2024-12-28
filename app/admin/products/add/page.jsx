@@ -4,10 +4,43 @@ import 'react-quill/dist/quill.snow.css';
 import ReactQuill from 'react-quill';
 import { useState } from 'react';
 import './quill-dark.css';
+import Image from 'next/image';
 
 function AddProduct() {
     const [description, setDescription] = useState('');
     const [darkTheme, setDarkTheme] = useState(false);
+    const [coverImage, setCoverImage] = useState(null);
+    const [productImages, setProductImages] = useState([]);
+
+    const handleProductImagesUpload = (e) => {
+        const files = Array.from(e.target.files); // Convert FileList to array
+        const imageUrls = files.map((file) => URL.createObjectURL(file));
+        setProductImages((prevImages) => [...prevImages, ...imageUrls]);
+    };
+
+    const handleImageDrop = (e) => {
+        e.preventDefault(); // Prevent the default behavior (browser's default handling of the drop)
+        const files = e.dataTransfer.files; // Get the dropped files
+        // Process the files, like setting them as an image preview
+        if (files.length > 0) {
+            const file = files[0]; // Assume one file is dropped
+            const imageUrl = URL.createObjectURL(file); // Create a URL for the file to preview
+            setCoverImage(imageUrl); // Update the state to show the preview
+        }
+    };
+
+
+    const removeProductImage = (index) => {
+        setProductImages((prevImages) => prevImages.filter((_, i) => i !== index));
+    };
+
+    const handleImageUpload = (e) => {
+        const file = e.target.files[0];
+        if (file) {
+            const imageUrl = URL.createObjectURL(file);
+            setCoverImage(imageUrl);
+        }
+    };
 
     const handleDescriptionChange = (value) => {
         setDescription(value);
@@ -79,16 +112,35 @@ function AddProduct() {
 
                 {/* Cover Image */}
                 <div className="mb-4">
-                    <label className="block text-sm font-medium mb-2" htmlFor="coverImage">
-                        Cover Image
-                    </label>
-                    <input
-                        type="file"
-                        id="coverImage"
-                        accept="image/*"
-                        className="w-full px-4 py-2 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    />
+                    <label className="block text-sm font-medium mb-2">Cover Image</label>
+                    <div
+                        className="w-full h-48 border-2 border-dashed border-gray-300 rounded-md flex items-center justify-center text-gray-500"
+                        onDrop={handleImageDrop}
+                        onDragOver={(e) => e.preventDefault()}
+                        onClick={() => document.getElementById("coverImage").click()}
+                    >
+                        <input
+                            type="file"
+                            id="coverImage"
+                            accept="image/*"
+                            onChange={handleImageUpload}
+                            className="hidden"
+                        />
+                        <p className="text-center">Drag & drop an image or click to upload</p>
+
+                    </div>
+
+                    {coverImage && (
+                        <Image
+                            src={coverImage}
+                            alt="Cover Preview"
+                            width={500}
+                            height={200}
+                            className="mt-4 w-40 h-40 relative object-cover" // Ensures proper aspect ratio and no stretching
+                        />
+                    )}
                 </div>
+
 
                 {/* Product Images */}
                 <div className="mb-4">
@@ -97,11 +149,32 @@ function AddProduct() {
                     </label>
                     <input
                         type="file"
-                        id="productImages"
                         accept="image/*"
                         multiple
+                        onChange={handleProductImagesUpload}
                         className="w-full px-4 py-2 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
+                    <div className="mt-4 flex gap-4 flex-wrap">
+                        {productImages.map((image, index) => (
+                            <div key={index} className="relative w-32 h-32">
+                                <Image
+                                    src={image}
+                                    alt={`Product Preview ${index + 1}`}
+                                    width={128}
+                                    height={128}
+                                    className="w-full h-full object-cover rounded-md"
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => removeProductImage(index)}
+                                    className="absolute top-1 right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center"
+                                    title="Remove Image"
+                                >
+                                    &times;
+                                </button>
+                            </div>
+                        ))}
+                    </div>
                 </div>
 
                 {/* Submit Button */}
@@ -113,8 +186,8 @@ function AddProduct() {
                         Add Product
                     </button>
                 </div>
-            </form>
-        </div>
+            </form >
+        </div >
     );
 }
 
