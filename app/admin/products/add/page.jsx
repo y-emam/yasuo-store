@@ -12,13 +12,7 @@ function AddProduct() {
     const [coverImage, setCoverImage] = useState(null);
     const [productImages, setProductImages] = useState([]);
 
-    const handleProductImagesUpload = (e) => {
-        const files = Array.from(e.target.files); // Convert FileList to array
-        const imageUrls = files.map((file) => URL.createObjectURL(file));
-        setProductImages((prevImages) => [...prevImages, ...imageUrls]);
-    };
-
-    const handleImageDrop = (e) => {
+    const handleCoverImageDrop = (e) => {
         e.preventDefault(); // Prevent the default behavior (browser's default handling of the drop)
         const files = e.dataTransfer.files; // Get the dropped files
         // Process the files, like setting them as an image preview
@@ -29,16 +23,38 @@ function AddProduct() {
         }
     };
 
+    const handleProductImageDrop = (e) => {
+        e.preventDefault();
+        const files = e.dataTransfer.files;
+
+        if (files.length > 0) {
+            for (const file of files) {
+                const imageUrl = URL.createObjectURL(file);
+                setProductImages((prevImages) => [...prevImages, imageUrl]);
+            }
+        }
+    };
+
 
     const removeProductImage = (index) => {
         setProductImages((prevImages) => prevImages.filter((_, i) => i !== index));
     };
 
-    const handleImageUpload = (e) => {
+    const handleCoverImageUpload = (e) => {
         const file = e.target.files[0];
         if (file) {
             const imageUrl = URL.createObjectURL(file);
             setCoverImage(imageUrl);
+        }
+    };
+
+    const handleProductImageUpload = (e) => {
+        const files = e.target.files;
+        if (files.length > 0) {
+            for (const file of files) {
+                const imageUrl = URL.createObjectURL(file);
+                setProductImages((prevImages) => [...prevImages, imageUrl]);
+            }
         }
     };
 
@@ -115,7 +131,7 @@ function AddProduct() {
                     <label className="block text-sm font-medium mb-2">Cover Image</label>
                     <div
                         className="w-full h-48 border-2 border-dashed border-gray-300 rounded-md flex items-center justify-center text-gray-500"
-                        onDrop={handleImageDrop}
+                        onDrop={handleCoverImageDrop}
                         onDragOver={(e) => e.preventDefault()}
                         onClick={() => document.getElementById("coverImage").click()}
                     >
@@ -123,11 +139,10 @@ function AddProduct() {
                             type="file"
                             id="coverImage"
                             accept="image/*"
-                            onChange={handleImageUpload}
+                            onChange={handleCoverImageUpload}
                             className="hidden"
                         />
                         <p className="text-center">Drag & drop an image or click to upload</p>
-
                     </div>
 
                     {coverImage && (
@@ -144,25 +159,35 @@ function AddProduct() {
 
                 {/* Product Images */}
                 <div className="mb-4">
-                    <label className="block text-sm font-medium mb-2" htmlFor="productImages">
+                    <label className="mt-14 block text-sm font-medium mb-2" htmlFor="productImage">
                         Product Images
                     </label>
-                    <input
-                        type="file"
-                        accept="image/*"
-                        multiple
-                        onChange={handleProductImagesUpload}
-                        className="w-full px-4 py-2 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    />
+                    <div
+                        className="w-full h-48 border-2 border-dashed border-gray-300 rounded-md flex items-center justify-center text-gray-500"
+                        onDrop={handleProductImageDrop}
+                        onDragOver={(e) => e.preventDefault()}
+                        onClick={() => document.getElementById("productImage").click()}
+                    >
+                        <input
+                            type="file"
+                            id="productImage"
+                            accept="image/*"
+                            multiple
+                            onChange={handleProductImageUpload}
+                            className="hidden"
+                        />
+                        <p className="text-center">Drag & drop an image or click to upload</p>
+                    </div>
+
                     <div className="mt-4 flex gap-4 flex-wrap">
                         {productImages.map((image, index) => (
-                            <div key={index} className="relative w-32 h-32">
+                            <div key={index} className="relative w-40 h-40">
                                 <Image
                                     src={image}
                                     alt={`Product Preview ${index + 1}`}
                                     width={128}
                                     height={128}
-                                    className="w-full h-full object-cover rounded-md"
+                                    className="w-full h-full object-cover"
                                 />
                                 <button
                                     type="button"
@@ -181,7 +206,7 @@ function AddProduct() {
                 <div className="mt-6">
                     <button
                         type="submit"
-                        className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-md font-medium"
+                        className="w-full bg-white hover:bg-gray-200 text-black py-2 px-4 rounded-md font-medium"
                     >
                         Add Product
                     </button>
