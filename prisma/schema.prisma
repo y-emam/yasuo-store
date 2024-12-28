@@ -29,12 +29,12 @@ model customers {
   address   String?
   phone     String?
   role      CustomerRole @default(CUSTOMER) // To differentiate between customers and admins
-  createdAt DateTime     @default(now())
-  updatedAt DateTime     @updatedAt
   reviews   reviews[]
   Orders    orders[]
   Cart      cart[]
   wishList  wishList[]
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
 }
 
 model products {
@@ -42,8 +42,8 @@ model products {
   name        String
   price       Decimal     @db.Decimal(10, 2)
   description String?
-  cover_image String
-  quantity    String
+  cover_image String?
+  quantity    Int
   Reviews     reviews[]
   // Inventory   inventory[]
   Discounts   discounts[]
@@ -55,19 +55,19 @@ model products {
   updatedAt   DateTime    @updatedAt
 }
 
-model inventory {
-  id        String   @id @default(uuid())
-  productId String
-  size      String?
-  quantity  Int
-  // Products  products   @relation(fields: [productId], references: [id])
-  // orders    orders[]   @relation("order_items")
-  // Cart      cart[]
-  // wishList  wishList[]
-  // images    images[]
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-}
+// model inventory {
+//   id        String   @id @default(uuid())
+//   productId String
+//   size      String?
+//   quantity  Int
+//   // Products  products   @relation(fields: [productId], references: [id])
+//   // orders    orders[]   @relation("order_items")
+//   // Cart      cart[]
+//   // wishList  wishList[]
+//   // images    images[]
+//   createdAt DateTime @default(now())
+//   updatedAt DateTime @updatedAt
+// }
 
 model images {
   id         String   @id @default(uuid())
@@ -90,7 +90,6 @@ model orders {
   Payments   payments[]
   createdAt  DateTime    @default(now())
   updatedAt  DateTime    @updatedAt
-  productsId String?
 }
 
 model payments {
