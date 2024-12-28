@@ -3,9 +3,9 @@ import Logo from "../Logo";
 
 function AdminSidebar() {
     return (<div className="bg-gray-900 w-60 h-screen shadow-lg shadow-gray-500 fixed">
-        <div className="flex items-center justify-center h-16">
+        <Link href={"/admin"} className="flex items-center justify-center h-16 cursor-pointer">
             <Logo size={"text-5xl"} />
-        </div>
+        </Link>
         <div className="flex flex-col h-[70vh] text-left p-4">
             <ul className="text-gray-300">
                 <li className="my-4 font-bold text-white cursor-pointer">
