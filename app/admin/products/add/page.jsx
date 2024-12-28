@@ -81,6 +81,7 @@ function AddProduct() {
                     <input
                         type="text"
                         id="productName"
+                        required
                         placeholder="Enter product name"
                         className="w-full px-4 py-2 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
@@ -107,6 +108,8 @@ function AddProduct() {
                     <input
                         type="number"
                         id="price"
+                        required
+                        step={1.00} min={0.00}
                         placeholder="Enter product price"
                         className="w-full px-4 py-2 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
@@ -120,6 +123,7 @@ function AddProduct() {
                     <input
                         type="number"
                         id="quantity"
+                        required
                         placeholder="Enter product quantity"
                         className="w-full px-4 py-2 rounded-md bg-gray-700 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                     />
@@ -138,6 +142,7 @@ function AddProduct() {
                             type="file"
                             id="coverImage"
                             accept="image/*"
+                            required
                             onChange={handleCoverImageUpload}
                             className="hidden"
                         />

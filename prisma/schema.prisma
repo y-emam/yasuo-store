@@ -16,20 +16,21 @@ datasource db {
 model users {
   id        String   @id @default(uuid())
   email     String   @unique
-  password  String?
-  role      UserRole @default(USER)
+  password  String
+  role      UserRole @default(EDITOR)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
 model customers {
-  id        String     @id @default(uuid())
-  email     String     @unique
+  id        String       @id @default(uuid())
+  email     String       @unique
   name      String?
   address   String?
   phone     String?
-  createdAt DateTime   @default(now())
-  updatedAt DateTime   @updatedAt
+  role      CustomerRole @default(CUSTOMER) // To differentiate between customers and admins
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
   reviews   reviews[]
   Orders    orders[]
   Cart      cart[]
@@ -42,34 +43,39 @@ model products {
   price       Decimal     @db.Decimal(10, 2)
   description String?
   cover_image String
+  quantity    String
   Reviews     reviews[]
-  Inventory   inventory[]
+  // Inventory   inventory[]
   Discounts   discounts[]
+  orders      orders[]    @relation("order_items")
+  Cart        cart[]
+  wishList    wishList[]
+  images      images[]
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
 }
 
 model inventory {
-  id        String     @id @default(uuid())
+  id        String   @id @default(uuid())
   productId String
   size      String?
   quantity  Int
-  Products  products   @relation(fields: [productId], references: [id])
-  orders    orders[]   @relation("order_items")
-  Cart      cart[]
-  wishList  wishList[]
-  images    images[]
-  createdAt DateTime   @default(now())
-  updatedAt DateTime   @updatedAt
+  // Products  products   @relation(fields: [productId], references: [id])
+  // orders    orders[]   @relation("order_items")
+  // Cart      cart[]
+  // wishList  wishList[]
+  // images    images[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model images {
-  id           String    @id @default(uuid())
-  inventory_id String
-  image_url    String
-  inventory    inventory @relation(fields: [inventory_id], references: [id])
-  createdAt    DateTime  @default(now())
-  updatedAt    DateTime  @updatedAt
+  id         String   @id @default(uuid())
+  product_id String
+  image_url  String
+  product    products @relation(fields: [product_id], references: [id])
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
 }
 
 model orders {
@@ -80,10 +86,11 @@ model orders {
   totalPrice Decimal     @db.Decimal(10, 2)
   status     OrderStatus @default(PREPARING)
   customer   customers   @relation(fields: [customerId], references: [id])
-  inventory  inventory[] @relation("order_items")
+  products   products[]  @relation("order_items")
   Payments   payments[]
   createdAt  DateTime    @default(now())
   updatedAt  DateTime    @updatedAt
+  productsId String?
 }
 
 model payments {
@@ -98,13 +105,13 @@ model payments {
 }
 
 model cart {
-  id          String    @id @default(uuid())
-  inventoryId String
-  customerId  String
-  customer    customers @relation(fields: [customerId], references: [id])
-  inventory   inventory @relation(fields: [inventoryId], references: [id])
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  id         String    @id @default(uuid())
+  productsId String
+  customerId String
+  customer   customers @relation(fields: [customerId], references: [id])
+  products   products? @relation(fields: [productsId], references: [id])
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
 }
 
 model reviews {
@@ -131,13 +138,13 @@ model discounts {
 }
 
 model wishList {
-  id          String    @id @default(uuid())
-  inventoryId String
-  customerId  String
-  Customer    customers @relation(fields: [customerId], references: [id])
-  Inventory   inventory @relation(fields: [inventoryId], references: [id])
-  createdAt   DateTime  @default(now())
-  updatedAt   DateTime  @updatedAt
+  id         String    @id @default(uuid())
+  productsId String
+  customerId String
+  Customer   customers @relation(fields: [customerId], references: [id])
+  products   products  @relation(fields: [productsId], references: [id])
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
 }
 
 model mailingList {
@@ -156,6 +163,11 @@ enum OrderStatus {
 }
 
 enum UserRole {
-  USER
   ADMIN
+  EDITOR
+}
+
+enum CustomerRole {
+  CUSTOMER
+  GUEST
 }
