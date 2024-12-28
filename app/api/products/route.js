@@ -7,10 +7,9 @@ import { PrismaClient } from '@prisma/client';
 
 export async function GET() {
   try {
-    //TODO: change this to postgresql
-    await connectToDB();
+    const prisma = new PrismaClient();
 
-    const products = await Product.find();
+    const products = await prisma.products.findMany();
 
     return NextResponse.json({ data: products });
   } catch (err) {
@@ -60,7 +59,23 @@ export async function PUT(req, res) {
 }
 
 export async function DELETE(req, res) {
+  try {
+    const prisma = new PrismaClient();
 
+    const { product_id } = await req.json();
+
+    // Delete product
+    const product = await prisma.products.delete({
+      where: {
+        id: product_id,
+      },
+    });
+
+    return NextResponse.json({ data: product });
+  } catch (err) {
+    console.log(err);
+    return NextResponse.json({ message: `Error: ${err}` }, { status: 500 });
+  }
 }
 
 

@@ -59,3 +59,37 @@ export async function PUT(req, res) {
         return NextResponse.json({ message: `Error: ${err}` }, { status: 500 });
     }
 }
+
+export async function DELETE(req, res) {
+    try {
+        const { product_id } = await req.json();
+
+        // delete image from public folder
+        const files = await fs.readdir("public/assets/newProducts");
+
+        // Filter the files to only include images
+        const images = files.filter(file => {
+            const ext = path.extname(file).toLowerCase();
+            return imageExtensions.includes(ext);
+        });
+
+        images.forEach(async file => {
+            const filePath = path.join(folderPath, file);
+            await fs.unlink(filePath);
+        });
+
+        // delete image path from database
+        const prisma = new PrismaClient();
+
+        const product = await prisma.images.delete({
+            where: {
+                id: product_id,
+            },
+        });
+
+        return NextResponse.json({ data: product });
+    } catch (err) {
+        console.log(err);
+        return NextResponse.json({ message: `Error: ${err}` }, { status: 500 });
+    }
+}
