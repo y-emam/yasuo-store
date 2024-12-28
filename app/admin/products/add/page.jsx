@@ -8,7 +8,6 @@ import Image from 'next/image';
 
 function AddProduct() {
     const [description, setDescription] = useState('');
-    const [darkTheme, setDarkTheme] = useState(false);
     const [coverImage, setCoverImage] = useState(null);
     const [productImages, setProductImages] = useState([]);
 
@@ -96,7 +95,7 @@ function AddProduct() {
                         theme="snow"
                         value={description}
                         onChange={handleDescriptionChange}
-                        className={darkTheme ? 'react-quill-dark' : 'react-quill-light'}
+                        className="react-quill-dark"
                     />
                 </div>
 
