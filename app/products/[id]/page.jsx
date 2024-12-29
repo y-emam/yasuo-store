@@ -24,9 +24,6 @@ const Product = ({ params }) => {
         setProduct(res.data);
         setTotalPrice(res.data.price);
 
-        console.log(res);
-
-
         setLoading(false);
       } else {
         setLoading(false);

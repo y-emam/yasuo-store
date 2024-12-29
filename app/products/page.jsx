@@ -16,9 +16,6 @@ const Products = () => {
 
         setProducts(res.data);
 
-        console.log(res.data);
-
-
         setLoading(false);
       } catch (error) {
         console.log("Failed to fetch products");
