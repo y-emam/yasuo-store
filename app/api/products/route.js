@@ -4,7 +4,6 @@ import { NextResponse } from "next/server";
 import { PrismaClient } from '@prisma/client';
 
 
-
 export async function GET() {
   try {
     const prisma = new PrismaClient();
@@ -111,6 +110,3 @@ export async function DELETE(req, res) {
     return NextResponse.json({ message: `Error: ${err}` }, { status: 500 });
   }
 }
-
-
-

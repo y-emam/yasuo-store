@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import path from "path";
 import { writeFile } from "fs/promises";
+import fs from "fs";
 import { PrismaClient } from "@prisma/client";
 
 export async function POST(req) {
@@ -46,14 +47,13 @@ export async function POST(req) {
 export async function PUT(req, res) {
     try {
 
-        // delete old image from public folder
-        // delete old image path from database
+        // delete old image from public folder and database
+        await DELETE(req, res);
 
-        // save new image to public folder
-        // save new image path to database
+        // save new image to public folder and database
+        await POST(req, res);
 
-
-        return NextResponse.json({ data: products });
+        return NextResponse.json({ message: "Success" }, { status: 200 });
     } catch (err) {
         console.log(err);
         return NextResponse.json({ message: `Error: ${err}` }, { status: 500 });
@@ -65,25 +65,21 @@ export async function DELETE(req, res) {
         const { product_id } = await req.json();
 
         // delete image from public folder
-        const files = await fs.readdir("public/assets/products");
+        const folderPath = path.join(process.cwd(), "public/assets/products/");
+        const files = await fs.promises.readdir(folderPath);
+        const imagesToDelete = files.filter(file => file.startsWith(product_id));
 
-        // Filter the files to only include images
-        const images = files.filter(file => {
-            const ext = path.extname(file).toLowerCase();
-            return imageExtensions.includes(ext);
-        });
-
-        images.forEach(async file => {
+        imagesToDelete.forEach(async file => {
             const filePath = path.join(folderPath, file);
-            await fs.unlink(filePath);
+            await fs.promises.unlink(filePath);
         });
 
         // delete image path from database
         const prisma = new PrismaClient();
 
-        const product = await prisma.images.delete({
+        const product = await prisma.images.deleteMany({
             where: {
-                id: product_id,
+                product_id: product_id,
             },
         });
 

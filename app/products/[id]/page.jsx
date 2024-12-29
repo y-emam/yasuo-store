@@ -6,7 +6,7 @@ import { useSession } from "next-auth/react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
-import getProductById from "@/services/getProductById";
+import getProductById from "@/services/products/getProductById";
 
 const Product = ({ params }) => {
   const [product, setProduct] = useState(undefined);
@@ -90,7 +90,7 @@ const Product = ({ params }) => {
               onClick={() => {
                 if (session) {
                   // router.push(
-                  //   `/payment?productId=${product._id
+                  //   `/payment?productId=${product.id
                   //   }&quantity=${quantity}&amount=${product.price * quantity}`
                   // );
                 } else {

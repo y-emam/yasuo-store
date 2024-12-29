@@ -3,7 +3,7 @@
 import LoadingSpinner from "@/components/LoadingSpinner";
 import ProductCard from "@/components/ProductCard";
 import React, { useEffect, useState } from "react";
-import getAllProducts from "@/services/getAllProducts";
+import getAllProducts from "@/services/products/getAllProducts";
 
 const Products = () => {
   const [products, setProducts] = useState([]);

@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import getAllProducts from "@/services/getAllProducts";
+import getAllProducts from "@/services/products/getAllProducts";
+import deleteProductById from "@/services/products/deleteProductById";
 
 function Products() {
     const [products, setProducts] = useState([]);
@@ -49,9 +50,19 @@ function Products() {
         setShowModal(true);
     };
 
-    const confirmDelete = () => {
-        setProducts(products.filter((product) => product._id !== productToDelete));
-        setShowModal(false);
+    const confirmDelete = async () => {
+        try {
+            const res = await deleteProductById(productToDelete);
+
+            if (!res.success) {
+                console.log("Failed to delete product");
+            }
+
+            setProducts(products.filter((product) => product.id !== productToDelete));
+            setShowModal(false);
+        } catch (error) {
+            console.log("Failed to delete product");
+        }
     };
     return (
         <div className="container mx-auto text-white">
@@ -86,11 +97,11 @@ function Products() {
                     </thead>
                     <tbody>
                         {products.map((product) => (
-                            <tr key={product._id}>
+                            <tr key={product.id}>
                                 <td className="px-4 py-2 border-b border-gray-600">
                                     <Image
-                                        src={`/assets/products/${product.image}`}
-                                        alt={product.image.split(".")[0]}
+                                        src={`/assets/products/${product.cover_image}`}
+                                        alt={product.cover_image.split(".")[0]}
                                         width={100}
                                         height={100}
                                         className="w-24 h-32"
@@ -100,14 +111,14 @@ function Products() {
                                 <td className="px-4 py-2 border-b border-gray-600">${product.price}</td>
                                 <td className="px-4 py-2 border-b border-gray-600 flex gap-2 items-center h-36">
                                     <Link
-                                        href={`/admin/products/edit/${product._id}`}
+                                        href={`/admin/products/edit/${product.id}`}
                                         className="bg-gray-800 text-white w-10 h-10 flex items-center justify-center rounded hover:bg-blue-600"
                                         title="Edit"
                                     >
                                         <i className="fas fa-pencil"></i>
                                     </Link>
                                     <button
-                                        onClick={() => handleDelete(product._id)}
+                                        onClick={() => handleDelete(product.id)}
                                         className="bg-gray-800 text-white w-10 h-10 flex items-center justify-center rounded hover:bg-red-600"
                                         title="Delete"
                                     >
