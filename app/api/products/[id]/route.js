@@ -1,17 +1,16 @@
-import Product from "@/model/product";
-import { connectToDB } from "@/utils/db";
 import { NextResponse } from "next/server";
-import { ObjectId } from "mongodb";
+import { PrismaClient } from "@prisma/client";
 
 export async function GET(req, res) {
   try {
-    //TODO: change this to postgresql
-    await connectToDB();
+    const prisma = new PrismaClient();
 
     const id = res.params.id;
 
-    const products = await Product.findOne({
-      _id: ObjectId.createFromHexString(id),
+    const products = await prisma.products.findUnique({
+      where: {
+        id: id,
+      },
     });
 
     return NextResponse.json({ data: products });

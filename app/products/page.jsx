@@ -16,6 +16,9 @@ const Products = () => {
 
         setProducts(res.data);
 
+        console.log(res.data);
+
+
         setLoading(false);
       } catch (error) {
         console.log("Failed to fetch products");
@@ -34,7 +37,7 @@ const Products = () => {
       ) : (
         <ul className="w-full text-white mt-10 p-0 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 justify-items-center">
           {products.map((product) => (
-            <ProductCard key={product._id} product={product} />
+            <ProductCard key={product.id} product={product} />
           ))}
         </ul>
       )}

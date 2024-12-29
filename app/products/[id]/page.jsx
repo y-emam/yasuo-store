@@ -11,7 +11,7 @@ import getProductById from "@/services/getProductById";
 const Product = ({ params }) => {
   const [product, setProduct] = useState(undefined);
   const [loading, setLoading] = useState(true);
-  const [quantity, setQuantity] = useState(1);
+  const [selectedQuantity, setSelectedQuantity] = useState(1);
   const [totalPrice, setTotalPrice] = useState(0);
   const { data: session } = useSession();
   const router = useRouter();
@@ -45,13 +45,13 @@ const Product = ({ params }) => {
           <Image
             width={320}
             height={320}
-            src={`/assets/products/${product.image}`}
-            alt={product.image.split(".")[0]}
+            src={`/assets/products/${product.cover_image}`}
+            alt={product.cover_image.split(".")[0]}
             className="mb-10"
           />
           <div className="min-h-96 h-72 w-full max-w-80 border-white border-2 p-3">
             <h1 className="text-2xl mb-4">{product.name}</h1>
-            <p className="h-20">{product.desc}</p>
+            <p className="h-20">{product.description}</p>
             <div className="flex flex-row justify-between items-center mb-5">
               <label
                 className="block text-white text-sm font-bold mb-2"
@@ -62,7 +62,7 @@ const Product = ({ params }) => {
               <input
                 className="w-1/2 h-5 border-white bg-black border-2 p-1 text-center outline-none"
                 type="number"
-                value={quantity}
+                value={selectedQuantity}
                 onChange={(e) => {
                   setQuantity(e.target.value);
                   setTotalPrice(product.price * e.target.value);

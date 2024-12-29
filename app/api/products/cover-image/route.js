@@ -22,7 +22,7 @@ export async function POST(req) {
         filename = filename.join(".");
 
         await writeFile(
-            path.join(process.cwd(), "public/assets/newProducts/" + filename),
+            path.join(process.cwd(), "public/assets/products/" + filename),
             buffer
         );
 
@@ -63,7 +63,7 @@ export async function PUT(req) {
         filename = filename.join(".");
 
         await writeFile(
-            path.join(process.cwd(), "public/assets/newProducts/" + filename),
+            path.join(process.cwd(), "public/assets/products/" + filename),
             buffer
         );
 
@@ -86,7 +86,7 @@ export async function PUT(req) {
 export async function DELETE(req) {
     try {
         const { product_id } = await req.json();
-        const files = await fs.readdir("public/assets/newProducts");
+        const files = await fs.readdir("public/assets/products");
 
         const imagesToDelete = files.filter(file => {
             return file.startsWith(product_id);

@@ -23,7 +23,7 @@ export async function POST(req) {
         filename = filename.join(".");
 
         await writeFile(
-            path.join(process.cwd(), "public/assets/newProducts/" + filename),
+            path.join(process.cwd(), "public/assets/products/" + filename),
             buffer
         );
 
@@ -65,7 +65,7 @@ export async function DELETE(req, res) {
         const { product_id } = await req.json();
 
         // delete image from public folder
-        const files = await fs.readdir("public/assets/newProducts");
+        const files = await fs.readdir("public/assets/products");
 
         // Filter the files to only include images
         const images = files.filter(file => {
