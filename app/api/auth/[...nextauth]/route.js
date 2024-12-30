@@ -44,7 +44,7 @@ const handler = NextAuth({
               return null;
             }
 
-            return { user, type: "business" };
+            return { data: user, role: "customer" };
           } else {
             const admin = await Admin.findOne({ email });
 
@@ -58,7 +58,7 @@ const handler = NextAuth({
                 return null;
               }
 
-              return { admin, type: "admin" };
+              return { data: admin, role: "admin" };
             }
           }
         } catch (err) {
@@ -93,6 +93,7 @@ const handler = NextAuth({
             let res = await User.create({
               email: credentials.email.toLowerCase(),
               username: credentials.name,
+              role: "customer",
             });
 
             if (res) {
@@ -115,7 +116,7 @@ const handler = NextAuth({
     },
     async session({ session, token, user }) {
       session.user = token.user;
-      return session;
+      return { data: session, role: "customer" };
     },
   },
   secret: process.env.NEXTAUTH_SECRET,
