@@ -4,6 +4,7 @@ import AdminNavbar from "@/components/admin/Navbar";
 import AdminSidebar from "@/components/admin/Sidebar";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export default function Layout({ children }) {
     const { data: session } = useSession();
