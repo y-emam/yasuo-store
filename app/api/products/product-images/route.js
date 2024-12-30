@@ -9,8 +9,8 @@ export async function POST(req) {
         // Parse form data
         const formData = await req.formData();
 
-        const file = formData.get("product-image");
-        const product_id = formData.get("product_id");
+        const file = formData.get("productImages");
+        const product_id = formData.get("productId");
         const ind = formData.get("ind");
 
         if (!file) {
@@ -62,12 +62,12 @@ export async function PUT(req, res) {
 
 export async function DELETE(req, res) {
     try {
-        const { product_id } = await req.json();
+        const { productId } = await req.json();
 
         // delete image from public folder
         const folderPath = path.join(process.cwd(), "public/assets/products/");
         const files = await fs.promises.readdir(folderPath);
-        const imagesToDelete = files.filter(file => file.startsWith(product_id));
+        const imagesToDelete = files.filter(file => file.startsWith(productId));
 
         imagesToDelete.forEach(async file => {
             const filePath = path.join(folderPath, file);
@@ -79,7 +79,7 @@ export async function DELETE(req, res) {
 
         const product = await prisma.images.deleteMany({
             where: {
-                product_id: product_id,
+                product_id: productId,
             },
         });
 
