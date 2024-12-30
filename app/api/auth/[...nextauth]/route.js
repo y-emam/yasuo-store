@@ -66,7 +66,7 @@ const handler = NextAuth({
                 return null;
               }
 
-              return { data: admin, role: admin.role };
+              return { data: admin, role: "admin" };
             } else {
               return null;
             }
@@ -92,7 +92,7 @@ const handler = NextAuth({
 
           const prisma = new PrismaClient();
 
-          let res = await prisma.users.findUnique({
+          let res = await prisma.customerss.findUnique({
             where: {
               email: credentials.email.toLowerCase(),
             },
@@ -101,10 +101,14 @@ const handler = NextAuth({
           if (res) {
             return true;
           } else {
-            let res = await User.create({
-              email: credentials.email.toLowerCase(),
-              username: credentials.name,
-              role: "customer",
+            const prisma = new PrismaClient();
+
+            let res = await prisma.customers.create({
+              data: {
+                email: credentials.email.toLowerCase(),
+                name: credentials.name,
+                role: "CUSTOMER",
+              }
             });
 
             if (res) {
@@ -122,13 +126,13 @@ const handler = NextAuth({
     async jwt({ token, user }) {
       if (user) {
         token.user = user;
-        token.role = "customer";
+        token.role = user.role;
       }
       return token;
     },
     async session({ session, token, user }) {
       session.user = token.user;
-      return { data: session, role: "customer" };
+      return { data: session, role: token.role };
     },
   },
   secret: process.env.NEXTAUTH_SECRET,

@@ -13,7 +13,9 @@ const CreateRedirect = () => {
   useEffect(() => {
     setTimeout(() => {
       if (session) {
-        if (session.user && session.user.type === "admin")
+        console.log(session);
+
+        if (session && session.role === "admin")
           router.push("/admin/dashboard");
         else {
           router.push("/products");
