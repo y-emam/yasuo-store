@@ -2,10 +2,9 @@ import NextAuth from "next-auth";
 import GithubProvider from "next-auth/providers/github";
 import GoogleProvider from "next-auth/providers/google";
 import CredentialsProvider from "next-auth/providers/credentials";
-import { connectToDB } from "@/utils/db";
 import User from "@/model/user";
 import bcrypt from "bcrypt";
-import Admin from "@/model/admin";
+import { PrismaClient } from "@prisma/client";
 
 const handler = NextAuth({
   providers: [
@@ -29,10 +28,14 @@ const handler = NextAuth({
         try {
           let { email, password } = credentials;
           email = email.toLowerCase();
-          //TODO: change this to postgresql
-          await connectToDB();
 
-          const user = await User.findOne({ email });
+          const prisma = new PrismaClient();
+
+          let user = await prisma.customers.findFirst({
+            where: {
+              email,
+            },
+          });
 
           if (user) {
             const passwordsMatch = await bcrypt.compare(
@@ -46,7 +49,12 @@ const handler = NextAuth({
 
             return { data: user, role: "customer" };
           } else {
-            const admin = await Admin.findOne({ email });
+
+            let admin = await prisma.users.findUnique({
+              where: {
+                email,
+              },
+            });
 
             if (admin) {
               const passwordsMatch = await bcrypt.compare(
@@ -58,7 +66,9 @@ const handler = NextAuth({
                 return null;
               }
 
-              return { data: admin, role: "admin" };
+              return { data: admin, role: admin.role };
+            } else {
+              return null;
             }
           }
         } catch (err) {
@@ -76,15 +86,16 @@ const handler = NextAuth({
     },
     async signIn({ user, account, profile, email, credentials }) {
       try {
-        //TODO: change this to postgresql
         if (user) {
-          if (user.type === "admin" || account.provider !== "credentials")
+          if (user.role === "admin" || account.provider !== "credentials")
             return true;
 
-          await connectToDB();
+          const prisma = new PrismaClient();
 
-          let res = await User.findOne({
-            email: credentials.email.toLowerCase(),
+          let res = await prisma.users.findUnique({
+            where: {
+              email: credentials.email.toLowerCase(),
+            },
           });
 
           if (res) {
@@ -111,6 +122,7 @@ const handler = NextAuth({
     async jwt({ token, user }) {
       if (user) {
         token.user = user;
+        token.role = "customer";
       }
       return token;
     },
@@ -120,6 +132,9 @@ const handler = NextAuth({
     },
   },
   secret: process.env.NEXTAUTH_SECRET,
+  session: {
+    strategy: "jwt", // Use JWT strategy for session management
+  },
 });
 
 export { handler as GET, handler as POST };

@@ -17,8 +17,11 @@ function Admin() {
         if (!session) {
             router.push('/signin');
             return;
-        } else if (!session.user.isAdmin) {
+        } else if (session.role === 'admin') {
             router.push('/admin/dashboard');
+            return;
+        } else {
+            router.push('/');
             return;
         }
 
