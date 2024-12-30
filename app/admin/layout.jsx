@@ -2,8 +2,27 @@
 
 import AdminNavbar from "@/components/admin/Navbar";
 import AdminSidebar from "@/components/admin/Sidebar";
+import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 
 export default function Layout({ children }) {
+    const { data: session } = useSession();
+    const router = useRouter();
+
+    useEffect(() => {
+        if (!session) {
+            router.push('/signin');
+            return;
+        } else if (session.role === 'admin') {
+            router.push('/admin/dashboard');
+            return;
+        } else {
+            router.push('/');
+            return;
+        }
+
+    }, [session]);
+
     return (
         <div className="w-full text-white flex flex-row overflow-x-hidden">
             <AdminSidebar />

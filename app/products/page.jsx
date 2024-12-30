@@ -4,14 +4,10 @@ import LoadingSpinner from "@/components/LoadingSpinner";
 import ProductCard from "@/components/ProductCard";
 import React, { useEffect, useState } from "react";
 import getAllProducts from "@/services/products/getAllProducts";
-import { useSession } from "next-auth/react";
 
 const Products = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const { data: session } = useSession();
-
-  console.log(session);
 
   useEffect(() => {
     const updateProducts = async () => {
