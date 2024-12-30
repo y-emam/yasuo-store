@@ -95,12 +95,12 @@ export async function DELETE(req, res) {
   try {
     const prisma = new PrismaClient();
 
-    const { product_id } = await req.json();
+    const { productId } = await req.json();
 
     // Delete product
     const product = await prisma.products.delete({
       where: {
-        id: product_id,
+        id: productId,
       },
     });
 

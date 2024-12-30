@@ -65,13 +65,13 @@ export async function PUT(req) {
 
 export async function DELETE(req) {
     try {
-        const { product_id } = await req.json();
+        const { productId } = await req.json();
 
         // Delete all images in the public folder
         const folderPath = path.join(process.cwd(), "public/assets/products/");
         const files = await fs.promises.readdir(folderPath);
 
-        const imagesToDelete = files.filter(file => file.split('.')[0] === product_id);
+        const imagesToDelete = files.filter(file => file.split('.')[0] === productId);
 
         // Delete each of the filtered files
         imagesToDelete.forEach(async (file) => {
@@ -90,7 +90,7 @@ export async function DELETE(req) {
         const prisma = new PrismaClient();
         const product = await prisma.products.update({
             where: {
-                id: product_id,
+                id: productId,
             },
             data: {
                 cover_image: null,

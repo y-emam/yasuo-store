@@ -1,4 +1,4 @@
-export default async function deleteProductById(product_id) {
+export default async function deleteProductById(productId) {
     try {
         // delete cover image
         await fetch("/api/products/cover-image", {
@@ -6,7 +6,7 @@ export default async function deleteProductById(product_id) {
             headers: {
                 "Content-Type": "application/json",
             },
-            body: JSON.stringify({ product_id }),
+            body: JSON.stringify({ productId }),
         })
 
 
@@ -16,7 +16,7 @@ export default async function deleteProductById(product_id) {
             headers: {
                 "Content-Type": "application/json",
             },
-            body: JSON.stringify({ product_id }),
+            body: JSON.stringify({ productId }),
         })
 
         // delete product
@@ -25,7 +25,7 @@ export default async function deleteProductById(product_id) {
             headers: {
                 "Content-Type": "application/json",
             },
-            body: JSON.stringify({ product_id }),
+            body: JSON.stringify({ productId }),
         })
         return await res.json();
     } catch (err) {

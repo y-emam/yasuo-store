@@ -10,7 +10,7 @@ export async function POST(req) {
         const formData = await req.formData();
 
         const file = formData.get("productImages");
-        const product_id = formData.get("productId");
+        const productId = formData.get("productId");
         const ind = formData.get("ind");
 
         if (!file) {
@@ -20,7 +20,7 @@ export async function POST(req) {
         // Save image to public folder
         const buffer = Buffer.from(await file.arrayBuffer());
         let filename = file.name.replaceAll(" ", "_").split(".");
-        filename[0] = `${product_id}_${ind}`;
+        filename[0] = `${productId}_${ind}`;
         filename = filename.join(".");
 
         await writeFile(
@@ -33,7 +33,7 @@ export async function POST(req) {
 
         const product = await prisma.images.create({
             data: {
-                product_id: product_id,
+                product_id: productId,
                 image_url: filename,
             },
         });
