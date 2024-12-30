@@ -53,9 +53,9 @@ export async function POST(req) {
   }
 }
 
-export async function PUT(req, res) {
+export async function PUT(req) {
   try {
-    const { product_id, name, description, price, quantity } = await req.json();
+    const { productId, name, description, price, quantity } = await req.json();
 
     // Validate input
     if (!name || !description || price == null || quantity == null) {
@@ -75,7 +75,7 @@ export async function PUT(req, res) {
     // Update product
     const product = await prisma.products.update({
       where: {
-        id: product_id,
+        id: productId,
       },
       data: {
         name,

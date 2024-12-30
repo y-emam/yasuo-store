@@ -3,7 +3,7 @@
 import "react-quill/dist/quill.snow.css";
 import ReactQuill from "react-quill";
 import { useState } from "react";
-import "./quill-dark.css";
+import "../quill-dark.css";
 import Image from "next/image";
 import { addProduct, uploadCoverImage, uploadProductImages } from "../../../../services/products/addProduct";
 import { useRouter } from "next/navigation";
