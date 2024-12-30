@@ -67,7 +67,7 @@ export async function DELETE(req, res) {
         // delete image from public folder
         const folderPath = path.join(process.cwd(), "public/assets/products/");
         const files = await fs.promises.readdir(folderPath);
-        const imagesToDelete = files.filter(file => file.startsWith(productId));
+        const imagesToDelete = files.filter(file => file.startsWith(productId) && file.split(".")[0] !== productId);
 
         imagesToDelete.forEach(async file => {
             const filePath = path.join(folderPath, file);

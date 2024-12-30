@@ -42,6 +42,20 @@ export async function updateCoverImage(coverImage, productId) {
 
 export async function updateProductImages(productImages, productId) {
     try {
+        // delete old product images
+        const res = await fetch(`/api/products/product-images/`, {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ productId }),
+        });
+
+        if (!res.ok) {
+            throw new Error("An error occurred while deleting the product images");
+        }
+
+        // Call the API to add the product images
         for (let i = 0; i < productImages.length; i++) {
             const formData = new FormData();
 
@@ -50,7 +64,7 @@ export async function updateProductImages(productImages, productId) {
             formData.append("ind", i);
 
             const res = await fetch("/api/products/product-images", {
-                method: "PUT",
+                method: "POST",
                 body: formData,
             });
 
