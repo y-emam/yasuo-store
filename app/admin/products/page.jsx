@@ -56,6 +56,7 @@ function Products() {
 
             if (!res.success) {
                 console.log("Failed to delete product");
+                return;
             }
 
             setProducts(products.filter((product) => product.id !== productToDelete));
