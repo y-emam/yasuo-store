@@ -102,7 +102,7 @@ function Products() {
                                 <td className="px-4 py-2 border-b border-gray-600">
                                     <Image
                                         src={`/assets/products/${product.cover_image}`}
-                                        alt={product.cover_image.split(".")[0]}
+                                        alt={product.name}
                                         width={100}
                                         height={100}
                                         className="w-24 h-32"

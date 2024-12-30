@@ -10,37 +10,11 @@ export async function POST(req) {
         const formData = await req.formData();
 
         const file = formData.get("coverImage");
-        const product_id = formData.get("productId");
-
-        if (!file) {
-            return NextResponse.json({ error: "No files received." }, { status: 400 });
-        }
+        const productId = formData.get("productId");
 
         // Save image to public folder
-        console.log(file);
-        const buffer = Buffer.from(await file.arrayBuffer());
+        const product = await addImage(file, productId);
 
-        // Replace spaces with underscores and add product_id to the filename
-        let filename = file.name.replaceAll(" ", "_").split(".");
-        filename[0] = product_id;
-        filename = filename.join(".");
-
-        await writeFile(
-            path.join(process.cwd(), "public/assets/products/" + filename),
-            buffer
-        );
-
-        // Save image path to database
-        const prisma = new PrismaClient();
-
-        const product = await prisma.products.update({
-            where: {
-                id: product_id,
-            },
-            data: {
-                cover_image: filename,
-            },
-        });
         return NextResponse.json({ Message: "Success", data: product }, { status: 201 });
     } catch (error) {
         console.log("Error occured ", error);
@@ -51,12 +25,15 @@ export async function POST(req) {
 export async function PUT(req) {
     try {
         // Delete old cover image from the public folder and database
-        await DELETE(req);
+        const form = await req.formData();
+        const productId = form.get("productId");
+        await deleteImage(productId);
 
         // Save new cover image to the public folder and database
-        await POST(req);
+        const file = form.get("coverImage");
+        const product = await addImage(file, productId);
 
-        return NextResponse.json({ Message: "Success" }, { status: 201 });
+        return NextResponse.json({ Message: "Success", data: product }, { status: 201 });
     } catch (error) {
         console.log("Error occured ", error);
         return NextResponse.json({ Message: "Failed" }, { status: 500 });
@@ -67,6 +44,18 @@ export async function DELETE(req) {
     try {
         const { productId } = await req.json();
 
+        // Delete cover image from the public folder and database
+        const product = await deleteImage(productId);
+
+        return NextResponse.json({ Message: "Success", product }, { status: 200 });
+    } catch (error) {
+        console.log("Error occured ", error);
+        return NextResponse.json({ Message: "Failed" }, { status: 500 });
+    }
+}
+
+const deleteImage = async (productId) => {
+    try {
         // Delete all images in the public folder
         const folderPath = path.join(process.cwd(), "public/assets/products/");
         const files = await fs.promises.readdir(folderPath);
@@ -97,7 +86,45 @@ export async function DELETE(req) {
             },
         });
 
-        return NextResponse.json({ Message: "Success", product }, { status: 200 });
+        return product;
+    } catch (error) {
+        console.log("Error occured ", error);
+        return NextResponse.json({ Message: "Failed" }, { status: 500 });
+    }
+}
+
+const addImage = async (file, productId) => {
+    try {
+
+        if (!file) {
+            return NextResponse.json({ error: "No files received." }, { status: 400 });
+        }
+
+        // Save image to public folder
+        const buffer = Buffer.from(await file.arrayBuffer());
+
+        // Replace spaces with underscores and add productId to the filename
+        let filename = file.name.replaceAll(" ", "_").split(".");
+        filename[0] = productId;
+        filename = filename.join(".");
+
+        await writeFile(
+            path.join(process.cwd(), "public/assets/products/" + filename),
+            buffer
+        );
+
+        // Save image path to database
+        const prisma = new PrismaClient();
+
+        const product = await prisma.products.update({
+            where: {
+                id: productId,
+            },
+            data: {
+                cover_image: filename,
+            },
+        });
+        return NextResponse.json({ Message: "Success", data: product }, { status: 201 });
     } catch (error) {
         console.log("Error occured ", error);
         return NextResponse.json({ Message: "Failed" }, { status: 500 });
