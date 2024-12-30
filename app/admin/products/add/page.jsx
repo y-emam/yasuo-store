@@ -6,11 +6,13 @@ import { useState } from "react";
 import "./quill-dark.css";
 import Image from "next/image";
 import { addProduct, uploadCoverImage, uploadProductImages } from "../../../../services/products/addProduct";
+import { useRouter } from "next/navigation";
 
 function AddProduct() {
     const [description, setDescription] = useState("");
     const [coverImage, setCoverImage] = useState(null);
     const [productImages, setProductImages] = useState([]);
+    const router = useRouter();
 
     const handleCoverImageDrop = (e) => {
         e.preventDefault(); // Prevent the default behavior (browser's default handling of the drop)
@@ -84,7 +86,7 @@ function AddProduct() {
                 const res2 = await uploadProductImages(productImages, productId);
 
                 if (res1 && res2) {
-                    alert("Product added successfully");
+                    router.push("/admin/products");
                 } else {
                     alert("An error occurred while adding the product");
                 }
