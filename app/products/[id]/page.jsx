@@ -41,7 +41,7 @@ const Product = ({ params }) => {
   }, []);
 
   const handlerUpdateQunatity = (increment) => {
-    let temp = 0
+    let temp = 1
     if (increment) {
       if (selectedQuantity > 1) {
         setSelectedQuantity((oldQuantity) => oldQuantity - 1);
