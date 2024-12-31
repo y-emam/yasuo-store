@@ -70,8 +70,8 @@ const Product = ({ params }) => {
       {loading ? (
         <LoadingSpinner />
       ) : (
-        <div className="w-full flex flex-row justify-around flex-wrap">
-          <div className="flex flex-col justify-center items-center w-full max-w-80">
+        <div className="w-full flex flex-row justify-around flex-wrap my-10">
+          <div className="flex flex-col justify-center items-center w-full max-w-80 mb-10">
             <Image
               width={320}
               height={320}
@@ -83,7 +83,7 @@ const Product = ({ params }) => {
               <ImageSlider images={productImages} handleImageClick={handleImageClick} />
             </div>
           </div>
-          <div className="min-h-96 h-72 w-full max-w-80 border-white border-2 p-3">
+          <div className="min-h-96 h-96 min-w-80 p-3" style={{ width: "32rem" }}>
             <h1 className="text-2xl mb-4">{product.name}</h1>
             <p className="h-20">{product.description}</p>
             <div className="flex flex-row justify-between items-center mb-5">
