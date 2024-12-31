@@ -2,10 +2,6 @@ import Link from "next/link";
 import Logo from "../Logo";
 
 function AdminSidebar({ pathname }) {
-
-    console.log(pathname);
-
-
     return (
         <div
             id="admin-sidebar"
