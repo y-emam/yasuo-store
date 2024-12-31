@@ -47,15 +47,17 @@ const Product = ({ params }) => {
   }, []);
 
   const handlerUpdateQunatity = (increment) => {
-    let temp = 1
+    let temp = selectedQuantity;
     if (increment) {
       if (selectedQuantity > 1) {
         setSelectedQuantity((oldQuantity) => oldQuantity - 1);
         temp = selectedQuantity - 1
       }
     } else {
-      setSelectedQuantity((oldQuantity) => oldQuantity + 1);
-      temp = selectedQuantity + 1
+      if (selectedQuantity < product.quantity) {
+        setSelectedQuantity((oldQuantity) => oldQuantity + 1);
+        temp = selectedQuantity + 1
+      }
     }
 
     setTotalPrice((product.price * temp).toFixed(2));
