@@ -2,6 +2,8 @@ import { Inter } from "next/font/google";
 import "@/styles/globals.css";
 import SessionWrapper from "@/components/SessionProvider";
 import RenderLayoutComponents from "@/components/RenderLayoutComponents";
+import Script from "next/script";
+import GoogleAnalytics from "@/components/GoogleAnalytics";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -11,6 +13,8 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
+  const GA_TRACKING_ID = process.env.GA_TRACKING_ID;
+
   return (
     <SessionWrapper>
       <html lang="en">
@@ -22,6 +26,26 @@ export default function RootLayout({ children }) {
           />
         </head>
         <body className={inter.className}>
+          {/* Google Analytics Script */}
+          <Script
+            src={`https://www.googletagmanager.com/gtag/js?id=${GA_TRACKING_ID}`}
+            strategy="afterInteractive"
+          />
+          <Script
+            id="google-analytics"
+            strategy="afterInteractive"
+            dangerouslySetInnerHTML={{
+              __html: `
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+              gtag('config', '${GA_TRACKING_ID}', {
+                page_path: window.location.pathname,
+              });
+            `,
+            }}
+          />
+          <GoogleAnalytics GA_TRACKING_ID={GA_TRACKING_ID} />
           <div className="main">
             <div className="gradient" />
           </div>
