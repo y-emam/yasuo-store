@@ -1,12 +1,10 @@
-import User from "@/model/user";
-import { connectToDB } from "@/utils/db";
 import { PrismaClient } from "@prisma/client";
 import bcrypt from "bcrypt";
 import { NextResponse } from "next/server";
 
 export async function POST(req, res) {
   try {
-    let { email, username, password } = await req.json();
+    let { email, name, password } = await req.json();
     email = email.toLowerCase();
 
     const hashedPassword = await bcrypt.hash(password, 10);
@@ -16,7 +14,7 @@ export async function POST(req, res) {
     const user = await prisma.users.create({
       data: {
         email,
-        username,
+        name,
         password: hashedPassword,
       }
     });

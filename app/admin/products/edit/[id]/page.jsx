@@ -23,7 +23,14 @@ function EditProduct({ params }) {
         const updatePageContent = async () => {
             try {
                 // Fetch the product by ID
-                const product = (await getProductById(productId)).data;
+                let product = await getProductById(productId);
+
+                if (product === null) {
+                    console.log("Product not found");
+                    return;
+                }
+                product = product.data;
+
                 setProduct(product);
                 setDescription(product.description);
 
@@ -39,7 +46,13 @@ function EditProduct({ params }) {
                 setCoverImage(file);
 
                 // Fetch and set the product images
-                const productImages = (await getProductImagesById(product.id)).data;
+                let productImages = await getProductImagesById(product.id);
+
+                if (productImages.length == null) {
+                    console.log("Product images not found");
+                    return;
+                }
+                productImages = productImages.data;
 
                 // Use Promise.all to fetch all product images concurrently
                 const images = await Promise.all(

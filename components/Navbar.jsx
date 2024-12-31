@@ -22,7 +22,8 @@ const Navbar = () => {
         const res = await getCartItems(customerId);
 
         if (res) {
-          setCartItems(res);
+          const cartItems = res.data;
+          setCartItems(cartItems);
         }
       };
 
@@ -106,9 +107,9 @@ const Navbar = () => {
           <li className="relative inline-block cursor-pointer">
             <i className="fa fa-shopping-bag text-2xl"></i>
 
-            {cartItems > 0 && (
+            {cartItems && cartItems.length > 0 && (
               <span className="absolute -top-3 -right-3 bg-white text-black text-xs font-bold rounded-full px-2 py-1 transform translate-x-1 translate-y-1">
-                {cartItems ? cartItems.length : 0}
+                {cartItems.length}
               </span>
             )}
           </li>

@@ -16,11 +16,6 @@ export async function POST(req) {
             return NextResponse.json({ error: 'Invalid quantity' }, { status: 400 });
         }
 
-        console.log(productId);
-        console.log(customerId);
-        console.log(quantity);
-
-
         // Create new product
         const product = await prisma.cart.create({
             data: {
@@ -52,15 +47,15 @@ export async function PUT(req) {
 
         // Update product
         const prisma = new PrismaClient();
-        const product = await prisma.products.update({
+        const product = await prisma.cart.update({
             where: {
-                productId,
-                customerId,
+                customerId_productId: {
+                    productId,
+                    customerId,
+                },
             },
             data: {
-                productId,
-                customerId,
-                quantity,
+                quantity
             },
         });
 

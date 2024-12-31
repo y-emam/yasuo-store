@@ -36,13 +36,13 @@ const SigninForm = ({ page }) => {
         </div>
         {page === "signUp" && (
           <div>
-            <label htmlFor="username" className="block text-sm">
-              Username
+            <label htmlFor="name" className="block text-sm">
+              Name
             </label>
             <input
               type="text"
-              id="username"
-              name="username"
+              id="name"
+              name="name"
               className="w-full px-4 py-2 mt-1 text-black focus:outline-none"
               required
             />
@@ -80,14 +80,14 @@ const SigninForm = ({ page }) => {
                 .getElementById("email")
                 .value.toLowerCase();
               const password = document.getElementById("password").value;
-              const username = document.getElementById("username").value;
+              const name = document.getElementById("name").value;
 
               fetch("/api/signup", {
                 method: "POST",
                 headers: {
                   "Content-Type": "application/json",
                 },
-                body: JSON.stringify({ email, username, password }),
+                body: JSON.stringify({ email, name, password }),
               })
                 .then((res) => res.json())
                 .then(async (data) => {

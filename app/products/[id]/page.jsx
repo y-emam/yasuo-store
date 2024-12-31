@@ -68,7 +68,7 @@ const Product = ({ params }) => {
     setDisplayImage(imageUrl);
   }
 
-  const handleAddToCart = () => {
+  const handleAddToCart = async () => {
     // add product to cart
     const cartItem = {
       productId: product.id,
@@ -77,10 +77,14 @@ const Product = ({ params }) => {
     };
 
     // add to cart
-    addCartItem(cartItem);
+    const res = await addCartItem(cartItem);
+
+    if (res) {
+      location.reload();
+    }
   }
 
-  const handleRemoveFromCart = () => {
+  const handleRemoveFromCart = async () => {
     const cartItem = {
       productId: product.id,
       quantity: selectedQuantity,
@@ -88,7 +92,7 @@ const Product = ({ params }) => {
     };
 
     // add to cart
-    addCartItem(cartItem);
+    await addCartItem(cartItem);
   }
 
   return (

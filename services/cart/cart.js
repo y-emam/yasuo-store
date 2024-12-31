@@ -20,15 +20,17 @@ export const getCartItems = async (customerId) => {
 export const addCartItem = async (cartItem) => {
     try {
         // check if item is in db
-        const cartItems = (await getCartItems(cartItem.customerId)).data;
+        let cartItems = await getCartItems(cartItem.customerId);
 
         // check if item is already in cart
         if (cartItems) {
+            cartItems = cartItems.data;
+
             const item = cartItems.find(item => item.productId === cartItem.productId);
 
             if (item) {
                 // update quantity
-                item.quantity += cartItem.quantity;
+                cartItem.quantity += item.quantity;
                 return await updateCartItem(cartItem);
             }
         }
