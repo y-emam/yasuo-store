@@ -24,7 +24,7 @@ const Nav = () => {
       <div className="block lg:hidden z-20">
         <button onClick={switchOpen} className="text-white focus:outline-none">
           <svg
-            className="h-6 w-6"
+            className="h-6 w-6 fixed top-8 right-6"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -49,7 +49,7 @@ const Nav = () => {
         </button>
       </div>
       <ul
-        className={`fixed z-10 top-0 left-0 w-full h-full bg-black text-white flex flex-col items-center justify-center transition-transform transform lg:static lg:flex lg:flex-row lg:items-center lg:justify-around lg:w-full lg:max-w-lg ${isOpen ? "translate-x-0" : "-translate-x-full"
+        className={`fixed z-10 top-0 left-0 w-full h-full bg-black text-white flex flex-col items-center justify-center transition-transform transform lg:static lg:flex lg:flex-row lg:items-center lg:justify-around lg:w-full lg:max-w-lg ${isOpen ? "translate-x-0" : "translate-x-full"
           } lg:translate-x-0`}
       >
         <li className="my-2 lg:my-0">
