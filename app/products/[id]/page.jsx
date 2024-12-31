@@ -7,12 +7,14 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import getProductById from "@/services/products/getProductById";
+import getProductImagesById from "../../../services/products/getProductImagesById";
 
 const Product = ({ params }) => {
   const [product, setProduct] = useState(undefined);
   const [loading, setLoading] = useState(true);
   const [selectedQuantity, setSelectedQuantity] = useState(1);
   const [totalPrice, setTotalPrice] = useState(0);
+  const [productImage, setProductImage] = useState([]);
   const { data: session } = useSession();
   const router = useRouter();
 
@@ -24,6 +26,11 @@ const Product = ({ params }) => {
         setProduct(res.data);
         setTotalPrice(res.data.price);
 
+        const productImages = await getProductImagesById(params.id);
+        if (productImages) {
+          setProductImage(productImages.data);
+        }
+
         setLoading(false);
       } else {
         setLoading(false);
@@ -32,6 +39,21 @@ const Product = ({ params }) => {
 
     updateData();
   }, []);
+
+  const handlerUpdateQunatity = (increment) => {
+    let temp = 0
+    if (increment) {
+      if (selectedQuantity > 1) {
+        setSelectedQuantity((oldQuantity) => oldQuantity - 1);
+        temp = selectedQuantity - 1
+      }
+    } else {
+      setSelectedQuantity((oldQuantity) => oldQuantity + 1);
+      temp = selectedQuantity + 1
+    }
+
+    setTotalPrice((product.price * temp).toFixed(2));
+  }
 
   return (
     <section className="w-full text-white">
@@ -56,7 +78,15 @@ const Product = ({ params }) => {
               >
                 Quantity
               </label>
-              <input
+              <div className="flex flex-row justify-between items-center w-auto min-w-28">
+                <button className="bg-white w-8 h-8 text-black rounded-sm font-bold" onClick={() => handlerUpdateQunatity(true)}
+                >-</button>
+                <p>{selectedQuantity}</p>
+                <button
+                  className="bg-white w-8 h-8 text-black rounded-sm font-bold"
+                  onClick={() => handlerUpdateQunatity(false)}>+</button>
+              </div>
+              {/* <input
                 className="w-1/2 h-5 border-white bg-black border-2 p-1 text-center outline-none"
                 type="number"
                 value={selectedQuantity}
@@ -64,7 +94,7 @@ const Product = ({ params }) => {
                   setQuantity(e.target.value);
                   setTotalPrice(product.price * e.target.value);
                 }}
-              />
+              /> */}
             </div>
             <div className="flex flex-row justify-between items-center">
               <label
