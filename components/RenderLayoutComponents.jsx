@@ -9,6 +9,7 @@ function RenderLayoutComponents({ children }) {
     const isAdmin = path.startsWith("/admin");
     return (<>
         {isAdmin ? null : <Nav />}
+        <div className="h-16"></div>
         {children}
         {isAdmin ? null : <Footer />}
     </>);
