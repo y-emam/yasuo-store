@@ -42,7 +42,7 @@ model products {
   name        String
   price       Decimal     @db.Decimal(10, 2)
   description String?
-  cover_image String?
+  coverImage  String?
   quantity    Int
   Reviews     reviews[]
   // Inventory   inventory[]
@@ -70,12 +70,12 @@ model products {
 // }
 
 model images {
-  id         String   @id @default(uuid())
-  product_id String
-  image_url  String
-  product    products @relation(fields: [product_id], references: [id])
-  createdAt  DateTime @default(now())
-  updatedAt  DateTime @updatedAt
+  id        String   @id @default(uuid())
+  productId String
+  imageUrl  String
+  product   products @relation(fields: [productId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model orders {
@@ -105,10 +105,10 @@ model payments {
 
 model cart {
   id         String    @id @default(uuid())
-  productsId String
   customerId String
+  productId  String
   customer   customers @relation(fields: [customerId], references: [id])
-  products   products? @relation(fields: [productsId], references: [id])
+  products   products  @relation(fields: [productId], references: [id])
   createdAt  DateTime  @default(now())
   updatedAt  DateTime  @updatedAt
 }

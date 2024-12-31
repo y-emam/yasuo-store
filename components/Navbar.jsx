@@ -5,15 +5,29 @@ import React, { useEffect, useState } from "react";
 import Logo from "@/components/Logo";
 import { signOut, useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import { getCartItems } from "../services/cart/cart";
 
-const Nav = () => {
+const Navbar = () => {
   const { data: session } = useSession();
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [cartItems, setCartItems] = useState(1);
 
   useEffect(() => {
-  }, []);
+    if (session) {
+
+      console.log(session);
+
+
+      const updateCartItems = async () => {
+        // const customerId = session.data.id;
+
+        const cartItems = await getCartItems(customerId);
+      };
+
+      // getCartItems(cus);
+    }
+  }, [session]);
 
   const switchOpen = () => {
     setIsOpen((value) => !value);
@@ -103,4 +117,4 @@ const Nav = () => {
   );
 };
 
-export default Nav;
+export default Navbar;

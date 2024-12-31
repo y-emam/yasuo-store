@@ -33,8 +33,8 @@ export async function POST(req) {
 
         const product = await prisma.images.create({
             data: {
-                product_id: productId,
-                image_url: filename,
+                productId: productId,
+                imageUrl: filename,
             },
         });
         return NextResponse.json({ Message: "Success", data: product }, { status: 201 });
@@ -79,7 +79,7 @@ export async function DELETE(req, res) {
 
         const product = await prisma.images.deleteMany({
             where: {
-                product_id: productId,
+                productId: productId,
             },
         });
 

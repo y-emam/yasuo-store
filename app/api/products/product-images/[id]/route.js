@@ -11,7 +11,7 @@ export async function GET(req, res) {
 
         const productImages = await prisma.images.findMany({
             where: {
-                product_id: productId
+                productId: productId
             }
         });
 

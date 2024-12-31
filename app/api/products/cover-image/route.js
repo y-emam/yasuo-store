@@ -82,7 +82,7 @@ const deleteImage = async (productId) => {
                 id: productId,
             },
             data: {
-                cover_image: null,
+                coverImage: null,
             },
         });
 
@@ -121,7 +121,7 @@ const addImage = async (file, productId) => {
                 id: productId,
             },
             data: {
-                cover_image: filename,
+                coverImage: filename,
             },
         });
         return NextResponse.json({ Message: "Success", data: product }, { status: 201 });

@@ -32,7 +32,7 @@ function EditProduct({ params }) {
                 document.getElementById("quantity").value = product.quantity;
 
                 // Fetch and set the cover image
-                const coverImage = product.cover_image;
+                const coverImage = product.coverImage;
                 const response = await fetch(`/assets/products/${coverImage}`); // Path to your image in the public folder
                 const blob = await response.blob(); // Get the image as a Blob
                 const file = new File([blob], coverImage, { type: 'image/jpeg' });
@@ -44,7 +44,7 @@ function EditProduct({ params }) {
                 // Use Promise.all to fetch all product images concurrently
                 const images = await Promise.all(
                     productImages.map(async (imageObj) => {
-                        const image_name = imageObj.image_url;
+                        const image_name = imageObj.imageUrl;
                         const imageResponse = await fetch(`/assets/products/${image_name}`);
                         const imageBlob = await imageResponse.blob();
                         return new File([imageBlob], image_name, { type: 'image/jpeg' });

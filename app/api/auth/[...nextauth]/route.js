@@ -2,7 +2,6 @@ import NextAuth from "next-auth";
 import GithubProvider from "next-auth/providers/github";
 import GoogleProvider from "next-auth/providers/google";
 import CredentialsProvider from "next-auth/providers/credentials";
-import User from "@/model/user";
 import bcrypt from "bcrypt";
 import { PrismaClient } from "@prisma/client";
 
@@ -47,7 +46,7 @@ const handler = NextAuth({
               return null;
             }
 
-            return { data: user, role: "customer" };
+            return { ...user, role: "customer" };
           } else {
 
             let admin = await prisma.users.findUnique({
@@ -66,7 +65,7 @@ const handler = NextAuth({
                 return null;
               }
 
-              return { data: admin, role: "admin" };
+              return { ...admin, role: "admin" };
             } else {
               return null;
             }
@@ -92,7 +91,7 @@ const handler = NextAuth({
 
           const prisma = new PrismaClient();
 
-          let res = await prisma.customerss.findUnique({
+          let res = await prisma.customers.findUnique({
             where: {
               email: credentials.email.toLowerCase(),
             },
@@ -132,7 +131,7 @@ const handler = NextAuth({
     },
     async session({ session, token, user }) {
       session.user = token.user;
-      return { data: session, role: token.role };
+      return session.user;
     },
   },
   secret: process.env.NEXTAUTH_SECRET,

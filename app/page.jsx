@@ -47,7 +47,7 @@ export default function Home() {
                 <Image
                   width={320}
                   height={320}
-                  src="/assets/products/black_hoody.jpg"
+                  src="/assets/old/black_hoodie.jpg"
                   alt="Customer 1"
                   className="w-12 h-12 rounded-full mr-4"
                 />

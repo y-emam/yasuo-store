@@ -29,12 +29,12 @@ const Product = ({ params }) => {
         setTotalPrice(res.data.price);
 
         // add cover image to product image
-        setProductImages([{ image_url: res.data.cover_image }]);
-        setDisplayImage(res.data.cover_image);
+        setProductImages([{ imageUrl: res.data.coverImage }]);
+        setDisplayImage(res.data.coverImage);
 
         const res2 = await getProductImagesById(params.id);
         if (res2) {
-          setProductImages([{ image_url: res.data.cover_image }, ...res2.data]);
+          setProductImages([{ imageUrl: res.data.coverImage }, ...res2.data]);
         }
 
         setLoading(false);
@@ -63,8 +63,8 @@ const Product = ({ params }) => {
     setTotalPrice((product.price * temp).toFixed(2));
   }
 
-  const handleImageClick = (image_url) => {
-    setDisplayImage(image_url);
+  const handleImageClick = (imageUrl) => {
+    setDisplayImage(imageUrl);
   }
 
   return (

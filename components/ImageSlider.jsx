@@ -27,12 +27,12 @@ const ProductImageSlider = ({ images, handleImageClick }) => {
                 {images.map((image, index) => (
                     <Image
                         key={index}
-                        src={`/assets/products/${image.image_url}`}
+                        src={`/assets/products/${image.imageUrl}`}
                         width={320}
                         height={320}
                         alt={`Product ${index + 1}`}
                         className="w-1/3 flex-shrink-0 object-cover cursor-pointer"
-                        onClick={() => handleImageClick(image.image_url)}
+                        onClick={() => handleImageClick(image.imageUrl)}
                     />
                 ))}
             </div>

@@ -9,8 +9,8 @@ const ProductCard = ({ product }) => {
         width={320}
         height={320}
         priority={false}
-        src={`/assets/products/${product.cover_image}`}
-        alt={product.cover_image.split(".")[0]}
+        src={`/assets/products/${product.coverImage}`}
+        alt={product.coverImage.split(".")[0]}
       />
       <p className="w-full text-left text-xs mt-1">
         <span>{product.name}</span>

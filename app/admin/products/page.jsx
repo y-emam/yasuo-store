@@ -101,7 +101,7 @@ function Products() {
                             <tr key={product.id}>
                                 <td className="px-4 py-2 border-b border-gray-600">
                                     <Image
-                                        src={`/assets/products/${product.cover_image}`}
+                                        src={`/assets/products/${product.coverImage}`}
                                         alt={product.name}
                                         width={100}
                                         height={100}
