@@ -16,14 +16,19 @@ export async function POST(req) {
             return NextResponse.json({ error: 'Invalid quantity' }, { status: 400 });
         }
 
+        console.log(productId);
+        console.log(customerId);
+        console.log(quantity);
+
+
         // Create new product
-        // const product = await prisma.products.create({
-        //     data: {
-        //         description,
-        //         price,
-        //         quantity,
-        //     },
-        // });
+        const product = await prisma.cart.create({
+            data: {
+                productId,
+                customerId,
+                quantity,
+            },
+        });
 
         return NextResponse.json({ data: product }, { status: 201 });
     } catch (err) {
@@ -34,35 +39,30 @@ export async function POST(req) {
 
 export async function PUT(req) {
     try {
-        const { productId, name, description, price, quantity } = await req.json();
+        const { productId, customerId, quantity } = await req.json();
 
         // Validate input
-        if (!name || !description || price == null || quantity == null) {
+        if (!productId || !customerId || quantity == null) {
             return NextResponse.json({ error: 'Missing fields' }, { status: 400 });
-        }
-
-        if (price <= 0) {
-            return NextResponse.json({ error: 'Invalid price' }, { status: 400 });
         }
 
         if (quantity <= 0) {
             return NextResponse.json({ error: 'Invalid quantity' }, { status: 400 });
         }
 
-        const prisma = new PrismaClient();
-
         // Update product
-        // const product = await prisma.products.update({
-        //     where: {
-        //         id: productId,
-        //     },
-        //     data: {
-        //         name,
-        //         description,
-        //         price,
-        //         quantity,
-        //     },
-        // });
+        const prisma = new PrismaClient();
+        const product = await prisma.products.update({
+            where: {
+                productId,
+                customerId,
+            },
+            data: {
+                productId,
+                customerId,
+                quantity,
+            },
+        });
 
         return NextResponse.json({ data: product });
     } catch (err) {
@@ -71,7 +71,7 @@ export async function PUT(req) {
     }
 }
 
-export async function DELETE(req, res) {
+export async function DELETE(req) {
     try {
         const prisma = new PrismaClient();
 
@@ -80,7 +80,8 @@ export async function DELETE(req, res) {
         // Delete product
         const product = await prisma.cart.delete({
             where: {
-                productId: productId,
+                productId,
+                customerId
             },
         });
 

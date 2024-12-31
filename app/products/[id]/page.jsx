@@ -9,6 +9,7 @@ import React, { useEffect, useState } from "react";
 import getProductById from "@/services/products/getProductById";
 import getProductImagesById from "../../../services/products/getProductImagesById";
 import ImageSlider from "@/components/ImageSlider";
+import { addCartItem } from "@/services/cart/cart.js";
 
 const Product = ({ params }) => {
   const [product, setProduct] = useState(undefined);
@@ -65,6 +66,29 @@ const Product = ({ params }) => {
 
   const handleImageClick = (imageUrl) => {
     setDisplayImage(imageUrl);
+  }
+
+  const handleAddToCart = () => {
+    // add product to cart
+    const cartItem = {
+      productId: product.id,
+      quantity: selectedQuantity,
+      customerId: session.id,
+    };
+
+    // add to cart
+    addCartItem(cartItem);
+  }
+
+  const handleRemoveFromCart = () => {
+    const cartItem = {
+      productId: product.id,
+      quantity: selectedQuantity,
+      customerId: session.id,
+    };
+
+    // add to cart
+    addCartItem(cartItem);
   }
 
   return (
@@ -127,10 +151,7 @@ const Product = ({ params }) => {
               className="w-full bg-white text-black p-2 mt-8 font-bold"
               onClick={() => {
                 if (session) {
-                  // router.push(
-                  //   `/payment?productId=${product.id
-                  //   }&quantity=${quantity}&amount=${product.price * quantity}`
-                  // );
+                  handleAddToCart();
                 } else {
                   router.push("/signin");
                 }

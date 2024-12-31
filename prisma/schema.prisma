@@ -107,6 +107,7 @@ model cart {
   id         String    @id @default(uuid())
   customerId String
   productId  String
+  quantity   Int
   customer   customers @relation(fields: [customerId], references: [id])
   products   products  @relation(fields: [productId], references: [id])
   createdAt  DateTime  @default(now())
