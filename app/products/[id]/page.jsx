@@ -8,13 +8,15 @@ import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import getProductById from "@/services/products/getProductById";
 import getProductImagesById from "../../../services/products/getProductImagesById";
+import ImageSlider from "@/components/ImageSlider";
 
 const Product = ({ params }) => {
   const [product, setProduct] = useState(undefined);
   const [loading, setLoading] = useState(true);
   const [selectedQuantity, setSelectedQuantity] = useState(1);
   const [totalPrice, setTotalPrice] = useState(0);
-  const [productImage, setProductImage] = useState([]);
+  const [displayImage, setDisplayImage] = useState("");
+  const [productImages, setProductImages] = useState([]);
   const { data: session } = useSession();
   const router = useRouter();
 
@@ -26,9 +28,13 @@ const Product = ({ params }) => {
         setProduct(res.data);
         setTotalPrice(res.data.price);
 
-        const productImages = await getProductImagesById(params.id);
-        if (productImages) {
-          setProductImage(productImages.data);
+        // add cover image to product image
+        setProductImages([{ image_url: res.data.cover_image }]);
+        setDisplayImage(res.data.cover_image);
+
+        const res2 = await getProductImagesById(params.id);
+        if (res2) {
+          setProductImages([{ image_url: res.data.cover_image }, ...res2.data]);
         }
 
         setLoading(false);
@@ -55,19 +61,28 @@ const Product = ({ params }) => {
     setTotalPrice((product.price * temp).toFixed(2));
   }
 
+  const handleImageClick = (image_url) => {
+    setDisplayImage(image_url);
+  }
+
   return (
     <section className="w-full text-white">
       {loading ? (
         <LoadingSpinner />
       ) : (
         <div className="w-full flex flex-row justify-around flex-wrap">
-          <Image
-            width={320}
-            height={320}
-            src={`/assets/products/${product.cover_image}`}
-            alt={product.cover_image.split(".")[0]}
-            className="mb-10"
-          />
+          <div className="flex flex-col justify-center items-center w-full max-w-80">
+            <Image
+              width={320}
+              height={320}
+              src={`/assets/products/${displayImage}`}
+              alt={product.name}
+              className="mb-10"
+            />
+            <div className="flex flex-row justify-between items-center w-full">
+              <ImageSlider images={productImages} handleImageClick={handleImageClick} />
+            </div>
+          </div>
           <div className="min-h-96 h-72 w-full max-w-80 border-white border-2 p-3">
             <h1 className="text-2xl mb-4">{product.name}</h1>
             <p className="h-20">{product.description}</p>
@@ -86,15 +101,6 @@ const Product = ({ params }) => {
                   className="bg-white w-8 h-8 text-black rounded-sm font-bold"
                   onClick={() => handlerUpdateQunatity(false)}>+</button>
               </div>
-              {/* <input
-                className="w-1/2 h-5 border-white bg-black border-2 p-1 text-center outline-none"
-                type="number"
-                value={selectedQuantity}
-                onChange={(e) => {
-                  setQuantity(e.target.value);
-                  setTotalPrice(product.price * e.target.value);
-                }}
-              /> */}
             </div>
             <div className="flex flex-row justify-between items-center">
               <label
