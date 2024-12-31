@@ -21,11 +21,7 @@ export const getCartItems = async (customerId) => {
             throw new Error("An error occurred while fetching the cart");
         }
 
-        const data = await res.json();
-
-        console.log(data);
-
-        return data;
+        return await res.json();
     } catch (error) {
         console.log(error);
     }
