@@ -4,19 +4,25 @@ import { connectToDB } from "@/utils/db";
 import { NextResponse } from "next/server";
 import { ObjectId } from "mongodb";
 import convertToSubCurrency from "@/lib/convertToSubCurrency";
+import { PrismaClient } from "@prisma/client";
 const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
 
 export async function POST(req) {
   try {
-    //TODO: change this to postgresql
-
     let { amount, productId, quantity, userEmail } = await req.json();
 
-    await connectToDB();
+    const prisma = new PrismaClient();
 
-    const user = await User.findOne({ email: userEmail.toLowerCase() });
-    const product = await Product.findOne({
-      _id: ObjectId.createFromHexString(productId),
+    const user = await prisma.users.findUnique({
+      where: {
+        email: userEmail.toLowerCase(),
+      },
+    });
+
+    const product = await prisma.products.findUnique({
+      where: {
+        id: productId,
+      },
     });
 
     if (user && product) {

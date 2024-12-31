@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
 import AdminNavbar from "@/components/admin/Navbar";
@@ -15,7 +16,6 @@ export default function Layout({ children }) {
             router.push('/signin');
             return;
         } else if (session.role === 'admin') {
-            router.push('/admin/dashboard');
             return;
         } else {
             router.push('/');
