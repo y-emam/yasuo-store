@@ -21,46 +21,46 @@ function AdminSidebar({ pathname }) {
                 <ul className="text-gray-300">
                     <li
                         id="tab-dashboard"
-                        className={`my-4 cursor-pointer ${pathname.startsWith("/admin/dashboard") ? "font-bold text-white" : ""
+                        className={`my-4 transition-all duration-500 ease-in-out ${pathname.startsWith("/admin/dashboard") ? "font-bold text-white translate-x-3" : ""
                             }`}
                     >
-                        <Link href="/admin/dashboard">Dashboard Overview</Link>
+                        <Link className="cursor-pointer" href="/admin/dashboard">Dashboard Overview</Link>
                     </li>
                     <li
                         id="tab-orders"
-                        className={`my-4 cursor-pointer ${pathname.startsWith("/admin/orders") ? "font-bold text-white" : ""}`}
+                        className={`my-4 transition-all duration-500 ease-in-out ${pathname.startsWith("/admin/orders") ? "font-bold text-white translate-x-3" : ""}`}
                     >
-                        <Link href="/admin/orders">Orders</Link>
+                        <Link className="cursor-pointer" href="/admin/orders">Orders</Link>
                     </li>
                     <li
                         id="tab-products"
-                        className={`my-4 cursor-pointer ${pathname.startsWith("/admin/products") ? "font-bold text-white" : ""}`}
+                        className={`my-4 transition-all duration-500 ease-in-out ${pathname.startsWith("/admin/products") ? "font-bold text-white translate-x-3" : ""}`}
                     >
-                        <Link href="/admin/products">Products</Link>
+                        <Link className="cursor-pointer" href="/admin/products">Products</Link>
                     </li>
                     <li
                         id="tab-payments"
-                        className={`my-4 cursor-pointer ${pathname.startsWith("/admin/payments") ? "font-bold text-white" : ""}`}
+                        className={`my-4 transition-all duration-500 ease-in-out ${pathname.startsWith("/admin/payments") ? "font-bold text-white translate-x-3" : ""}`}
                     >
-                        <Link href="/admin/payments">Payments</Link>
+                        <Link className="cursor-pointer" href="/admin/payments">Payments</Link>
                     </li>
                     <li
                         id="tab-customers"
-                        className={`my-4 cursor-pointer ${pathname.startsWith("/admin/customers") ? "font-bold text-white" : ""}`}
+                        className={`my-4 transition-all duration-500 ease-in-out ${pathname.startsWith("/admin/customers") ? "font-bold text-white translate-x-3" : ""}`}
                     >
-                        <Link href="/admin/customers">Customers</Link>
+                        <Link className="cursor-pointer" href="/admin/customers">Customers</Link>
                     </li>
                     <li
                         id="tab-analytics"
-                        className={`my-4 cursor-pointer ${pathname.startsWith("/admin/analytics") ? "font-bold text-white" : ""}`}
+                        className={`my-4 transition-all duration-500 ease-in-out ${pathname.startsWith("/admin/analytics") ? "font-bold text-white translate-x-3" : ""}`}
                     >
-                        <Link href="/admin/analytics">Analytics</Link>
+                        <Link className="cursor-pointer" href="/admin/analytics">Analytics</Link>
                     </li>
                     <li
                         id="tab-reviews"
-                        className={`my-4 cursor-pointer ${pathname.startsWith("/admin/reviews") ? "font-bold text-white" : ""}`}
+                        className={`my-4 transition-all duration-500 ease-in-out ${pathname.startsWith("/admin/reviews") ? "font-bold text-white translate-x-3" : ""}`}
                     >
-                        <Link href="/admin/reviews">Reviews</Link>
+                        <Link className="cursor-pointer" href="/admin/reviews">Reviews</Link>
                     </li>
                 </ul>
             </div>
