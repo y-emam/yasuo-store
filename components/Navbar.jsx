@@ -11,21 +11,22 @@ const Navbar = () => {
   const { data: session } = useSession();
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
-  const [cartItems, setCartItems] = useState(1);
+  const [cartItems, setCartItems] = useState(null);
 
   useEffect(() => {
     if (session) {
 
-      console.log(session);
-
-
       const updateCartItems = async () => {
-        // const customerId = session.data.id;
+        const customerId = session.id;
 
-        const cartItems = await getCartItems(customerId);
+        const res = await getCartItems(customerId);
+
+        if (res) {
+          setCartItems(res);
+        }
       };
 
-      // getCartItems(cus);
+      updateCartItems();
     }
   }, [session]);
 
@@ -107,7 +108,7 @@ const Navbar = () => {
 
             {cartItems > 0 && (
               <span className="absolute -top-3 -right-3 bg-white text-black text-xs font-bold rounded-full px-2 py-1 transform translate-x-1 translate-y-1">
-                {cartItems}
+                {cartItems ? cartItems.length : 0}
               </span>
             )}
           </li>
