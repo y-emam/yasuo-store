@@ -1,3 +1,4 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
 import Link from "next/link";
@@ -45,7 +46,7 @@ const Navbar = () => {
 
       updateCartItems();
     }
-  }, [session]);
+  }, [session?.id]);
 
   const switchOpen = () => {
     setIsSidebarOpen((value) => !value);
@@ -161,10 +162,10 @@ const Navbar = () => {
                         className="w-12 h-16"
                       />
                       <div className="w-full px-4">
-                        <p className="font-bold text-gray-300 text-left">{item.data.name}</p>
+                        <p className="font-bold text-gray-200 text-left">{item.data.name}</p>
                         <div className="flex flex-row justify-between items-center">
                           <p className="text-left text-sm text-gray-300">x{item.quantity}</p>
-                          <p className="text-right text-xl">${item.data.price}</p>
+                          <p className="text-right text-lg text-gray-200">${item.data.price}</p>
                         </div>
                       </div>
                     </li>
