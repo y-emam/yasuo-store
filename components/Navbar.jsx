@@ -19,24 +19,27 @@ const Navbar = () => {
   useEffect(() => {
     if (session) {
       const updateCartItems = async () => {
-        const customerId = session.id;
+        if (!session?.id) return;
 
-        const res = await getCartItems(customerId);
+        try {
+          const customerId = session.id;
 
-        if (res) {
-          const cartItems = res.data;
+          const res = await getCartItems(customerId);
 
-          console.log(cartItems);
+          if (res && res.data) {
+            const cartItems = res.data;
 
-          let temp = [];
+            const temp = await Promise.all(
+              cartItems.map(async (item) => {
+                const product = await getProductById(item.productId);
+                return { ...item, data: product.data };
+              })
+            );
 
-          cartItems.forEach(async (item) => {
-            const product = await getProductById(item.productId);
-
-            temp.push({ ...item, data: product.data });
-          });
-
-          setCartItems(temp);
+            setCartItems(temp);
+          }
+        } catch (error) {
+          console.log("Error fetching the cart items in" + error);
         }
       };
 
