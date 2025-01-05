@@ -20,6 +20,7 @@ const Product = ({ params }) => {
   const [productImages, setProductImages] = useState([]);
   const { data: session } = useSession();
   const router = useRouter();
+  const [isAdding, setIsAdding] = useState(false);
 
   useEffect(() => {
     const updateData = async () => {
@@ -69,6 +70,9 @@ const Product = ({ params }) => {
   }
 
   const handleAddToCart = async () => {
+    setIsAdding(true);
+
+
     // add product to cart
     const cartItem = {
       productId: product.id,
@@ -82,6 +86,8 @@ const Product = ({ params }) => {
     if (res) {
       location.reload();
     }
+
+    setIsAdding(false);
   }
 
   const handleRemoveFromCart = async () => {
@@ -152,7 +158,9 @@ const Product = ({ params }) => {
               <p className="text-white font-bold text-xl">${totalPrice}</p>
             </div>
             <button
-              className="w-full bg-white text-black p-2 mt-8 font-bold"
+              className="w-full bg-white text-black p-2 mt-8 font-bold disabled:bg-gray-200 disabled:cursor-not-allowed"
+              id="addToCart"
+              disabled={isAdding}
               onClick={() => {
                 if (session) {
                   handleAddToCart();
@@ -161,7 +169,7 @@ const Product = ({ params }) => {
                 }
               }}
             >
-              Add to Cart
+              {isAdding ? "Adding to Cart..." : "Add to Cart"}
             </button>
           </div>
         </div>
