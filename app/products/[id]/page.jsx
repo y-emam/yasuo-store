@@ -114,11 +114,11 @@ const Product = ({ params }) => {
             </div>
           </div>
           <div className="min-h-96 h-96 min-w-80 p-3" style={{ width: "32rem" }}>
-            <h1 className="text-2xl mb-4">{product.name}</h1>
+            <h1 className="text-3xl font-bold mb-4">{product.name}</h1>
             <p className="h-20">{product.description}</p>
             <div className="flex flex-row justify-between items-center mb-5">
               <label
-                className="block text-white text-sm font-bold mb-2"
+                className="block text-gray-300 text-lg mb-2"
                 htmlFor="quantity"
               >
                 Quantity
@@ -134,22 +134,22 @@ const Product = ({ params }) => {
             </div>
             <div className="flex flex-row justify-between items-center">
               <label
-                className="block text-white text-sm font-bold mb-2"
+                className="block text-gray-300 text-lg  mb-2"
                 htmlFor="quantity"
               >
                 Price
               </label>
-              <p>${product.price}</p>
+              <p className="text-white font-bold text-xl">${product.price}</p>
             </div>
             <hr className="border-t-2 border-white my-4" />
             <div className="flex flex-row justify-between items-center">
               <label
-                className="block text-white text-sm font-bold mb-2"
+                className="block text-gray-300 text-lg mb-2"
                 htmlFor="quantity"
               >
                 Total Price
               </label>
-              <p>${totalPrice}</p>
+              <p className="text-white font-bold text-xl">${totalPrice}</p>
             </div>
             <button
               className="w-full bg-white text-black p-2 mt-8 font-bold"
