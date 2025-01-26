@@ -1,5 +1,5 @@
 function InstaPage() {
-  return <div>ابعت الفلوس يا نتن😂</div>;
+  return <div>ابعت الفلوس يا علق😂</div>;
 }
 
 export default InstaPage;
